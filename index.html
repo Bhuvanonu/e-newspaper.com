@@ -1,0 +1,2448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ePrabha — ePaper Admin Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Sans+Telugu:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   ePrabha Admin Portal — styles.css
+   Editorial Light Theme | Newspaper Inspired
+   ============================================================ */
+
+:root {
+  --red: #c41230;
+  --red-dark: #9b0e25;
+  --red-light: #fde8ec;
+  --navy: #0a2463;
+  --navy-light: #e8edf8;
+  --navy-mid: #1e3a7a;
+  --gold: #c8943a;
+  --green: #065f46;
+  --green-light: #d1fae5;
+  --amber: #b45309;
+  --amber-light: #fef3c7;
+  --bg: #f5f4f0;
+  --surface: #ffffff;
+  --surface-2: #f9f8f5;
+  --border: #e2ddd6;
+  --border-dark: #c8c2b8;
+  --text: #1a1714;
+  --text-2: #4a4540;
+  --text-3: #8a837a;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow: 0 4px 16px rgba(0,0,0,0.10), 0 2px 6px rgba(0,0,0,0.06);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,0.16), 0 4px 12px rgba(0,0,0,0.08);
+  --sidebar-w: 240px;
+  --topnav-h: 60px;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --radius-lg: 16px;
+  --font-head: 'Playfair Display', Georgia, serif;
+  --font-ui: 'DM Sans', system-ui, sans-serif;
+  --font-kn: 'Noto Sans Kannada', sans-serif;
+  --transition: 0.22s cubic-bezier(0.4,0,0.2,1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-ui);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ============================================================
+   TOP NAV
+   ============================================================ */
+.topnav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--topnav-h);
+  background: var(--surface);
+  border-bottom: 2px solid var(--red);
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 16px;
+  z-index: 100;
+  box-shadow: var(--shadow-sm);
+}
+
+.topnav-left { display: flex; align-items: center; gap: 14px; flex: 0 0 auto; }
+.topnav-center { flex: 1; display: flex; align-items: center; justify-content: center; gap: 20px; }
+.topnav-right { flex: 0 0 auto; display: flex; align-items: center; gap: 12px; }
+
+.hamburger {
+  background: none; border: none; cursor: pointer;
+  padding: 8px; border-radius: 6px; display: flex; flex-direction: column; gap: 4px;
+  transition: background var(--transition);
+}
+.hamburger:hover { background: var(--bg); }
+.hamburger span {
+  display: block; width: 20px; height: 2px;
+  background: var(--text); border-radius: 2px;
+  transition: transform var(--transition), opacity var(--transition);
+}
+.sidebar-collapsed .hamburger span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.sidebar-collapsed .hamburger span:nth-child(2) { opacity: 0; }
+.sidebar-collapsed .hamburger span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-icon { font-size: 22px; }
+.brand-text { display: flex; flex-direction: column; line-height: 1; }
+.brand-name {
+  font-family: var(--font-head);
+  font-weight: 900; font-size: 18px;
+  color: var(--red); letter-spacing: -0.3px;
+}
+.brand-sub { font-size: 10px; color: var(--text-3); font-weight: 500; letter-spacing: 0.8px; text-transform: uppercase; }
+
+.publication-badge {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--navy-light); border-radius: 20px;
+  padding: 5px 14px; border: 1px solid rgba(10,36,99,0.15);
+}
+.pub-label { font-size: 11px; color: var(--text-3); font-weight: 500; }
+.pub-name { font-size: 13px; font-weight: 700; color: var(--navy); }
+
+.live-date { font-size: 12px; color: var(--text-3); font-weight: 400; }
+
+.lang-switcher select {
+  border: 1px solid var(--border); border-radius: 6px;
+  padding: 6px 10px; font-family: var(--font-ui); font-size: 13px;
+  background: var(--surface); color: var(--text); cursor: pointer;
+  outline: none;
+}
+.lang-switcher select:focus { border-color: var(--navy); }
+
+.notif-btn {
+  cursor: pointer; padding: 8px; border-radius: 8px; font-size: 18px;
+  position: relative; transition: background var(--transition);
+}
+.notif-btn:hover { background: var(--bg); }
+.notif-badge {
+  position: absolute; top: 4px; right: 4px;
+  background: var(--red); color: #fff; font-size: 9px; font-weight: 700;
+  border-radius: 8px; padding: 1px 4px; min-width: 14px; text-align: center;
+}
+
+.admin-avatar {
+  display: flex; align-items: center; gap: 8px; cursor: pointer;
+  padding: 4px 10px 4px 6px; border-radius: 8px;
+  transition: background var(--transition);
+}
+.admin-avatar:hover { background: var(--bg); }
+.avatar-img {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--red), var(--navy));
+  color: #fff; display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 700;
+}
+.avatar-info { display: flex; flex-direction: column; line-height: 1.2; }
+.avatar-name { font-size: 13px; font-weight: 600; color: var(--text); }
+.avatar-role { font-size: 10px; color: var(--text-3); }
+.avatar-caret { font-size: 10px; color: var(--text-3); }
+
+/* ============================================================
+   SIDEBAR
+   ============================================================ */
+.sidebar {
+  position: fixed;
+  top: var(--topnav-h); left: 0; bottom: 0;
+  width: var(--sidebar-w);
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  overflow-y: auto; overflow-x: hidden;
+  z-index: 90;
+  transition: transform var(--transition), width var(--transition);
+}
+
+body.sidebar-hidden .sidebar { transform: translateX(-100%); }
+body.sidebar-hidden .main-content { margin-left: 0; }
+
+.sidebar-nav { flex: 1; padding: 16px 0; }
+
+.nav-group { margin-bottom: 8px; }
+.nav-group-label {
+  font-size: 10px; font-weight: 700; color: var(--text-3);
+  letter-spacing: 1px; text-transform: uppercase;
+  padding: 8px 20px 4px;
+}
+
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 20px; text-decoration: none;
+  color: var(--text-2); font-size: 14px; font-weight: 500;
+  border-left: 3px solid transparent;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+  position: relative;
+}
+.nav-item:hover { background: var(--bg); color: var(--text); }
+.nav-item.active {
+  background: var(--red-light); color: var(--red);
+  border-left-color: var(--red); font-weight: 600;
+}
+.nav-icon { font-size: 16px; width: 20px; text-align: center; flex-shrink: 0; }
+.nav-label { flex: 1; }
+.nav-badge {
+  background: var(--red); color: #fff; font-size: 10px; font-weight: 700;
+  border-radius: 10px; padding: 2px 6px; min-width: 18px; text-align: center;
+}
+.nav-badge.warn { background: var(--amber); }
+
+.sidebar-footer {
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--surface-2);
+}
+.sidebar-user { display: flex; align-items: center; gap: 10px; }
+.su-avatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+  color: #fff; display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; flex-shrink: 0;
+}
+.su-name { font-size: 13px; font-weight: 600; }
+.su-email { font-size: 11px; color: var(--text-3); }
+
+/* ============================================================
+   MAIN CONTENT
+   ============================================================ */
+.main-content {
+  margin-left: var(--sidebar-w);
+  margin-top: var(--topnav-h);
+  min-height: calc(100vh - var(--topnav-h));
+  padding: 28px 28px 48px;
+  transition: margin-left var(--transition);
+}
+
+.view { display: none; animation: fadeSlideIn 0.3s ease; }
+.view.active { display: block; }
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   PAGE HEADER
+   ============================================================ */
+.page-header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  margin-bottom: 28px; gap: 16px; flex-wrap: wrap;
+}
+.page-title {
+  font-family: var(--font-head); font-size: 28px; font-weight: 700;
+  color: var(--text); letter-spacing: -0.5px;
+}
+.page-sub { font-size: 13px; color: var(--text-3); margin-top: 4px; }
+.page-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 18px; border-radius: var(--radius-sm);
+  font-family: var(--font-ui); font-size: 13px; font-weight: 600;
+  cursor: pointer; border: 1.5px solid transparent;
+  transition: all var(--transition); white-space: nowrap;
+}
+.btn-primary {
+  background: var(--red); color: #fff; border-color: var(--red);
+}
+.btn-primary:hover { background: var(--red-dark); border-color: var(--red-dark); }
+.btn-outline {
+  background: transparent; color: var(--text); border-color: var(--border-dark);
+}
+.btn-outline:hover { background: var(--bg); border-color: var(--text-3); }
+.btn-success { background: var(--green); color: #fff; border-color: var(--green); }
+.btn-success:hover { filter: brightness(1.1); }
+.btn-danger { background: var(--red); color: #fff; border-color: var(--red); }
+.btn-danger:hover { background: var(--red-dark); }
+
+/* ============================================================
+   STATS CARDS
+   ============================================================ */
+.stats-row {
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 16px;
+  margin-bottom: 32px;
+}
+.stat-card {
+  background: var(--surface); border-radius: var(--radius);
+  padding: 20px; border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  border-top: 3px solid var(--accent, var(--navy));
+  transition: box-shadow var(--transition), transform var(--transition);
+  cursor: default;
+}
+.stat-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+.stat-icon { font-size: 24px; margin-bottom: 8px; }
+.stat-val {
+  font-family: var(--font-head); font-size: 32px; font-weight: 700;
+  color: var(--text); line-height: 1; margin-bottom: 4px;
+}
+.stat-label { font-size: 12px; font-weight: 600; color: var(--text-2); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+.stat-sub { font-size: 12px; }
+
+/* ============================================================
+   SECTION HEADER
+   ============================================================ */
+.section-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 16px; flex-wrap: wrap; gap: 10px;
+}
+.section-title { font-family: var(--font-head); font-size: 20px; font-weight: 700; }
+.section-controls { display: flex; align-items: center; gap: 10px; }
+
+.search-input {
+  padding: 7px 14px; border: 1px solid var(--border); border-radius: 20px;
+  font-family: var(--font-ui); font-size: 13px; background: var(--surface);
+  color: var(--text); outline: none; min-width: 180px;
+  transition: border-color var(--transition);
+}
+.search-input:focus { border-color: var(--navy); box-shadow: 0 0 0 2px rgba(10,36,99,0.1); }
+
+.filter-select {
+  padding: 7px 12px; border: 1px solid var(--border); border-radius: 6px;
+  font-family: var(--font-ui); font-size: 13px; background: var(--surface);
+  color: var(--text); outline: none; cursor: pointer;
+}
+
+/* ============================================================
+   REGION / EDITIONS GRID
+   ============================================================ */
+.region-block { margin-bottom: 32px; }
+
+.region-heading {
+  display: flex; align-items: center; gap: 14px;
+  font-size: 12px; font-weight: 800; letter-spacing: 2.5px; color: var(--text-2);
+  text-transform: uppercase; margin-bottom: 16px;
+}
+.region-line { flex: 1; height: 1px; background: var(--border); }
+
+.editions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 16px;
+}
+
+.edition-card {
+  background: var(--surface); border-radius: var(--radius);
+  border: 1px solid var(--border); overflow: hidden;
+  cursor: pointer; transition: box-shadow var(--transition), transform var(--transition);
+  box-shadow: var(--shadow-sm);
+}
+.edition-card:hover { box-shadow: var(--shadow); transform: translateY(-4px); }
+
+.ec-header {
+  background: var(--red); padding: 6px 10px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.ec-district {
+  font-size: 10px; font-weight: 800; color: #fff;
+  text-transform: uppercase; letter-spacing: 1px;
+}
+.ec-lang { font-size: 9px; color: rgba(255,255,255,0.75); font-weight: 500; }
+
+.ec-thumbnail {
+  width: 100%; aspect-ratio: 0.7;
+  background: #fff; overflow: hidden; position: relative;
+}
+
+/* CSS Newspaper Simulation */
+.np-sim {
+  width: 100%; height: 100%;
+  padding: 6px 5px;
+  display: flex; flex-direction: column; gap: 3px;
+  position: relative;
+}
+.np-flag {
+  background: var(--red); height: 12px; border-radius: 1px;
+  display: flex; align-items: center; justify-content: center;
+}
+.np-flag-text { font-size: 5px; color: #fff; font-weight: 700; letter-spacing: 0.5px; font-family: var(--font-head); }
+.np-headline-big { background: #1a1714; height: 7px; border-radius: 1px; margin-top: 2px; }
+.np-headline-mid { background: #1a1714; height: 5px; border-radius: 1px; width: 75%; }
+.np-cols { display: flex; gap: 3px; flex: 1; margin-top: 3px; }
+.np-col { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.np-line { background: #d0ccc5; border-radius: 1px; }
+.np-line-d { background: #c8c2b8; border-radius: 1px; }
+.np-img-block { background: linear-gradient(135deg, #d0e4f5, #b8d4ef); border-radius: 2px; flex-shrink: 0; }
+.np-img-block-2 { background: linear-gradient(135deg, #f5e4d0, #efcfb8); border-radius: 2px; flex-shrink: 0; }
+.np-date-bar {
+  background: #eee; padding: 2px 4px;
+  display: flex; justify-content: space-between; align-items: center;
+  border-top: 1px solid var(--border);
+}
+.np-date-txt { font-size: 7px; color: var(--text-3); font-weight: 600; }
+.np-pages-txt { font-size: 7px; color: var(--text-3); }
+
+.ec-footer {
+  background: var(--navy); padding: 6px 10px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.ec-date { font-size: 10px; color: #fff; font-weight: 600; }
+.ec-status { font-size: 9px; color: rgba(255,255,255,0.75); }
+
+/* ============================================================
+   REPORTER FILTERS / PILLS
+   ============================================================ */
+.reporter-filters {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 16px; flex-wrap: wrap; gap: 10px;
+}
+.filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.pill {
+  padding: 6px 14px; border-radius: 20px; border: 1.5px solid var(--border);
+  background: var(--surface); font-size: 12px; font-weight: 600;
+  color: var(--text-2); cursor: pointer;
+  transition: all var(--transition);
+}
+.pill:hover { border-color: var(--navy); color: var(--navy); background: var(--navy-light); }
+.pill.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+/* ============================================================
+   DATA TABLE
+   ============================================================ */
+.table-card {
+  background: var(--surface); border-radius: var(--radius);
+  border: 1px solid var(--border); overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.data-table {
+  width: 100%; border-collapse: collapse; font-size: 13px;
+}
+.data-table thead {
+  background: linear-gradient(180deg, var(--navy) 0%, var(--navy-mid) 100%);
+  color: #fff;
+}
+.data-table th {
+  padding: 12px 14px; text-align: left;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase;
+  white-space: nowrap;
+}
+.data-table td { padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.data-table tbody tr:hover { background: var(--bg); }
+.data-table tbody tr:last-child td { border-bottom: none; }
+
+/* Table badges */
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 9px; border-radius: 12px; font-size: 11px; font-weight: 600;
+  white-space: nowrap;
+}
+.badge-online { background: var(--green-light); color: var(--green); }
+.badge-offline { background: var(--bg); color: var(--text-3); }
+.badge-submitted { background: var(--navy-light); color: var(--navy); }
+.badge-approved { background: var(--green-light); color: var(--green); }
+.badge-rejected { background: var(--red-light); color: var(--red); }
+.badge-pending { background: var(--amber-light); color: var(--amber); }
+.badge-archive { background: #f1ede8; color: #6b5e50; }
+
+.tbl-action-btn {
+  background: none; border: 1px solid var(--border); border-radius: 5px;
+  padding: 4px 8px; font-size: 11px; cursor: pointer; color: var(--text-2);
+  transition: all var(--transition); margin-right: 4px;
+}
+.tbl-action-btn:hover { background: var(--bg); border-color: var(--navy); color: var(--navy); }
+.tbl-action-btn.danger:hover { border-color: var(--red); color: var(--red); }
+
+/* ============================================================
+   MEDIA GRID
+   ============================================================ */
+.media-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px;
+}
+.media-item {
+  background: var(--surface); border-radius: var(--radius);
+  border: 1px solid var(--border); overflow: hidden;
+  box-shadow: var(--shadow-sm); transition: box-shadow var(--transition), transform var(--transition);
+}
+.media-item:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+.media-thumb {
+  aspect-ratio: 4/3; background: linear-gradient(135deg, var(--navy-light), #c8d8f0);
+  display: flex; align-items: center; justify-content: center; font-size: 32px;
+}
+.media-info { padding: 10px; }
+.media-name { font-size: 12px; font-weight: 600; margin-bottom: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.media-meta { font-size: 11px; color: var(--text-3); }
+
+/* ============================================================
+   SETTINGS
+   ============================================================ */
+.settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.settings-card {
+  background: var(--surface); border-radius: var(--radius);
+  border: 1px solid var(--border); padding: 24px; box-shadow: var(--shadow-sm);
+}
+.settings-card h3 {
+  font-family: var(--font-head); font-size: 18px; margin-bottom: 20px;
+  padding-bottom: 12px; border-bottom: 1px solid var(--border);
+}
+.form-group { margin-bottom: 16px; }
+.form-group label { display: block; font-size: 12px; font-weight: 600; color: var(--text-2); margin-bottom: 6px; letter-spacing: 0.3px; }
+.form-input {
+  width: 100%; padding: 9px 12px; border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+  font-family: var(--font-ui); font-size: 14px; color: var(--text); background: var(--surface);
+  outline: none; transition: border-color var(--transition);
+}
+.form-input:focus { border-color: var(--navy); box-shadow: 0 0 0 2px rgba(10,36,99,0.08); }
+
+/* ============================================================
+   DISTRICTS LIST
+   ============================================================ */
+.districts-list { display: flex; flex-direction: column; gap: 10px; }
+.district-row {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 16px 20px; display: flex; align-items: center; gap: 16px;
+  box-shadow: var(--shadow-sm); transition: box-shadow var(--transition);
+}
+.district-row:hover { box-shadow: var(--shadow); }
+.dr-num {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--navy); color: #fff; font-size: 12px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.dr-info { flex: 1; }
+.dr-name { font-weight: 700; font-size: 15px; }
+.dr-meta { font-size: 12px; color: var(--text-3); margin-top: 2px; }
+.dr-stats { display: flex; gap: 16px; }
+.dr-stat { text-align: center; }
+.dr-stat-val { font-weight: 700; font-size: 16px; color: var(--navy); }
+.dr-stat-lbl { font-size: 10px; color: var(--text-3); font-weight: 500; }
+.dr-actions { display: flex; gap: 8px; }
+
+/* ============================================================
+   NEWSPAPER VIEWER MODAL
+   ============================================================ */
+.viewer-overlay {
+  position: fixed; inset: 0; background: rgba(10,20,40,0.75);
+  z-index: 200; display: none; align-items: center; justify-content: center;
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.2s ease;
+}
+.viewer-overlay.open { display: flex; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.viewer-modal {
+  width: 95vw; max-width: 1200px; height: 90vh;
+  background: var(--surface); border-radius: var(--radius-lg);
+  display: flex; flex-direction: column; overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  animation: slideUp 0.28s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes slideUp {
+  from { transform: translateY(30px) scale(0.97); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.viewer-header {
+  display: flex; align-items: center; gap: 16px;
+  padding: 12px 16px; border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, var(--navy) 0%, var(--navy-mid) 100%);
+  flex-shrink: 0;
+}
+.viewer-district-select {
+  padding: 6px 12px; border-radius: 6px; border: none;
+  font-family: var(--font-ui); font-size: 13px; font-weight: 600;
+  background: rgba(255,255,255,0.15); color: #fff; cursor: pointer; outline: none;
+}
+.viewer-district-select option { background: var(--navy); color: #fff; }
+.viewer-edition-info { font-size: 12px; color: rgba(255,255,255,0.7); }
+
+.viewer-page-nav {
+  display: flex; align-items: center; gap: 8px;
+  flex: 1; justify-content: center;
+}
+.vpn-btn {
+  width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.3);
+  background: rgba(255,255,255,0.1); color: #fff; font-size: 16px;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: background var(--transition);
+}
+.vpn-btn:hover { background: rgba(255,255,255,0.25); }
+.vpn-pages { display: flex; gap: 6px; }
+.vpn-page {
+  width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.3);
+  background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.75);
+  font-size: 12px; font-weight: 600; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all var(--transition);
+}
+.vpn-page.active { background: var(--red); border-color: var(--red); color: #fff; }
+.vpn-page:hover:not(.active) { background: rgba(255,255,255,0.2); color: #fff; }
+
+.viewer-header-right { display: flex; gap: 6px; }
+.vhdr-btn {
+  width: 34px; height: 34px; border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.1);
+  color: #fff; font-size: 16px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background var(--transition); font-family: var(--font-ui);
+}
+.vhdr-btn:hover { background: rgba(255,255,255,0.22); }
+.vhdr-btn.close-btn:hover { background: var(--red); border-color: var(--red); }
+
+.viewer-body {
+  flex: 1; display: flex; overflow: hidden;
+}
+
+.viewer-sidebar {
+  width: 150px; flex-shrink: 0; border-right: 1px solid var(--border);
+  background: var(--surface-2); display: flex; flex-direction: column;
+  overflow-y: auto;
+}
+.vs-label {
+  padding: 12px 12px 8px; font-size: 11px; font-weight: 700;
+  color: var(--text-3); text-transform: uppercase; letter-spacing: 1px;
+  background: var(--red); color: #fff;
+}
+.vs-thumbs { display: flex; flex-direction: column; gap: 8px; padding: 10px; }
+.vs-thumb {
+  border: 2px solid var(--border); border-radius: 6px; overflow: hidden;
+  cursor: pointer; transition: border-color var(--transition), transform var(--transition);
+  background: #fff;
+}
+.vs-thumb:hover { border-color: var(--navy); }
+.vs-thumb.active { border-color: var(--red); }
+.vs-thumb-label {
+  text-align: center; font-size: 10px; font-weight: 600; padding: 3px;
+  background: var(--bg); color: var(--text-2);
+  border-top: 1px solid var(--border);
+}
+.vs-thumb-img { width: 100%; aspect-ratio: 0.7; }
+
+.viewer-page-area {
+  flex: 1; overflow: auto; padding: 20px;
+  background: #8a8480; display: flex; align-items: flex-start; justify-content: center;
+}
+
+.newspaper-wrap {
+  display: inline-block;
+  transform-origin: top center;
+  transition: transform 0.2s ease;
+}
+
+.newspaper-page {
+  width: 600px; background: #fff; padding: 0;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+  border-radius: 2px; overflow: hidden;
+}
+
+/* Newspaper Page Layout */
+.np-page-header {
+  background: var(--red);
+  padding: 6px 16px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.np-pg-num { font-size: 11px; color: rgba(255,255,255,0.85); font-weight: 700; }
+.np-pub-title {
+  font-family: var(--font-head); font-size: 11px; color: rgba(255,255,255,0.9);
+  font-style: italic;
+}
+.np-page-date { font-size: 10px; color: rgba(255,255,255,0.75); }
+
+.np-page-nameplate {
+  border-bottom: 3px solid var(--text);
+  padding: 8px 16px 6px;
+  text-align: center;
+}
+.np-nameplate-title {
+  font-family: var(--font-head); font-size: 34px; font-weight: 900;
+  color: var(--text); letter-spacing: -1px; line-height: 1;
+}
+.np-nameplate-title.lang-kn { font-family: var(--font-kn); font-size: 28px; }
+.np-nameplate-subtitle {
+  font-size: 10px; color: var(--text-2); letter-spacing: 3px; text-transform: uppercase;
+  margin-top: 2px;
+}
+.np-nameplate-meta {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 3px 0; border-top: 1px solid var(--border-dark); margin-top: 4px;
+  font-size: 9px; color: var(--text-3);
+}
+
+.np-weather-bar {
+  background: var(--surface-2); padding: 4px 16px;
+  display: flex; align-items: center; gap: 16px;
+  border-bottom: 1px solid var(--border);
+  font-size: 10px; color: var(--text-2);
+}
+.np-weather-city { font-weight: 700; }
+.np-weather-temp { font-weight: 600; color: var(--red); }
+
+.np-page-body { padding: 10px 14px; }
+
+.np-top-story { margin-bottom: 10px; }
+.np-top-hl {
+  font-family: var(--font-head); font-size: 18px; font-weight: 700;
+  line-height: 1.2; color: var(--text); border-bottom: 2px solid var(--text);
+  padding-bottom: 4px; margin-bottom: 6px;
+}
+.np-top-hl.lang-kn { font-family: var(--font-kn); font-size: 16px; }
+
+.np-story-row {
+  display: grid; gap: 10px; margin-bottom: 10px;
+  border-top: 1px solid var(--border-dark); padding-top: 8px;
+}
+.np-story-row-2 { grid-template-columns: 1fr 1fr; }
+.np-story-row-3 { grid-template-columns: 1fr 1fr 1fr; }
+.np-story-row-img { grid-template-columns: 1.5fr 1fr; }
+
+.np-story { }
+.np-story-hl {
+  font-family: var(--font-head); font-size: 12px; font-weight: 700;
+  line-height: 1.3; color: var(--text); margin-bottom: 4px;
+  border-bottom: 1px solid var(--border-dark); padding-bottom: 3px;
+}
+.np-story-hl.lang-kn { font-family: var(--font-kn); font-size: 11px; }
+.np-story-body {
+  font-size: 9px; line-height: 1.55; color: var(--text-2);
+  display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.np-story-byline { font-size: 8px; color: var(--text-3); font-weight: 600; margin-top: 3px; }
+.np-photo-placeholder {
+  background: linear-gradient(135deg, #d8eaf5 0%, #b8d4ef 100%);
+  border-radius: 4px; display: flex; align-items: center; justify-content: center;
+  font-size: 22px; flex-shrink: 0;
+}
+.np-photo-caption { font-size: 8px; color: var(--text-3); margin-top: 3px; font-style: italic; }
+
+.np-highlight-box {
+  background: #fffbf0; border: 1px solid #f0d080; border-left: 3px solid var(--gold);
+  padding: 6px 8px; margin: 6px 0; border-radius: 3px;
+}
+.np-highlight-hl { font-size: 10px; font-weight: 700; color: #7a5a10; margin-bottom: 3px; }
+.np-highlight-text { font-size: 8px; line-height: 1.5; color: #5a4510; }
+
+.np-ad-strip {
+  background: linear-gradient(90deg, var(--navy-light), #e8f4fd);
+  border-top: 2px solid var(--navy); padding: 6px 14px;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 9px; color: var(--navy); margin-top: 8px;
+}
+
+.viewer-footer {
+  padding: 8px 16px; border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  background: var(--surface-2);
+}
+.vf-dots { display: flex; gap: 6px; }
+.vf-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  border: 2px solid var(--border); cursor: pointer;
+  transition: all var(--transition);
+}
+.vf-dot.c-red { background: var(--red); border-color: var(--red); }
+.vf-dot.c-blue { background: var(--navy); border-color: var(--navy); }
+.vf-dot.c-green { background: var(--green); border-color: var(--green); }
+.vf-dot.c-amber { background: var(--gold); border-color: var(--gold); }
+.vf-dot.c-gray { background: var(--text-3); border-color: var(--text-3); }
+
+/* ============================================================
+   GENERIC MODAL
+   ============================================================ */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(10,20,40,0.6);
+  z-index: 300; display: none; align-items: center; justify-content: center;
+  backdrop-filter: blur(3px);
+}
+.modal-overlay.open { display: flex; }
+.modal-box {
+  background: var(--surface); border-radius: var(--radius-lg);
+  width: 90%; max-width: 540px; max-height: 85vh; overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  animation: slideUp 0.25s cubic-bezier(0.34,1.2,0.64,1);
+}
+.modal-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 22px; border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, var(--navy), var(--navy-mid));
+}
+.modal-header h3 { font-family: var(--font-head); font-size: 18px; color: #fff; }
+.modal-close {
+  background: rgba(255,255,255,0.15); border: none; color: #fff;
+  width: 28px; height: 28px; border-radius: 6px; cursor: pointer; font-size: 14px;
+}
+.modal-close:hover { background: var(--red); }
+.modal-body { padding: 22px; }
+.modal-footer {
+  padding: 14px 22px; border-top: 1px solid var(--border);
+  display: flex; justify-content: flex-end; gap: 10px;
+  background: var(--surface-2);
+}
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+.toast-container {
+  position: fixed; bottom: 24px; right: 24px;
+  display: flex; flex-direction: column; gap: 8px; z-index: 500;
+}
+.toast {
+  background: var(--text); color: #fff; padding: 12px 18px; border-radius: 10px;
+  font-size: 13px; box-shadow: var(--shadow); min-width: 220px;
+  display: flex; align-items: center; gap: 10px;
+  animation: toastIn 0.3s ease;
+}
+.toast.success { background: var(--green); }
+.toast.error { background: var(--red); }
+.toast.warn { background: var(--amber); }
+@keyframes toastIn {
+  from { transform: translateX(40px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes toastOut {
+  to { transform: translateX(40px); opacity: 0; }
+}
+
+/* ============================================================
+   PRINT STYLES
+   ============================================================ */
+@media print {
+  .topnav, .sidebar, .page-actions, .viewer-sidebar, .viewer-footer,
+  .viewer-header-right, .reporter-filters, .section-controls { display: none !important; }
+  .main-content { margin: 0 !important; padding: 0 !important; }
+  .view { display: block !important; }
+  body { background: #fff !important; }
+  .stat-card, .edition-card, .table-card { box-shadow: none !important; }
+  .newspaper-page { box-shadow: none !important; width: 100% !important; }
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1100px) {
+  .stats-row { grid-template-columns: 1fr 1fr; }
+  .settings-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  :root { --sidebar-w: 0px; }
+  .sidebar { transform: translateX(-240px); width: 240px; }
+  body.mobile-sidebar-open .sidebar { transform: translateX(0); }
+  .main-content { margin-left: 0; padding: 16px; }
+  .stats-row { grid-template-columns: 1fr 1fr; }
+  .topnav-center { display: none; }
+  .page-header { flex-direction: column; }
+  .editions-grid { grid-template-columns: repeat(auto-fill, minmax(130px,1fr)); }
+  .viewer-sidebar { display: none; }
+  .viewer-modal { width: 100%; height: 100%; border-radius: 0; }
+  .data-table { font-size: 12px; }
+  .data-table th, .data-table td { padding: 8px 10px; }
+}
+@media (max-width: 500px) {
+  .stats-row { grid-template-columns: 1fr; }
+  .brand-text .brand-sub { display: none; }
+}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-dark); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-3); }
+
+/* ============================================================
+   LOADING SPINNER
+   ============================================================ */
+.spinner {
+  width: 32px; height: 32px; border: 3px solid var(--border);
+  border-top-color: var(--red); border-radius: 50%;
+  animation: spin 0.7s linear infinite; margin: 40px auto;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.empty-state {
+  text-align: center; padding: 60px 20px;
+  color: var(--text-3); font-size: 14px;
+}
+.empty-state .empty-icon { font-size: 48px; margin-bottom: 12px; }
+
+/* ============================================================
+   STORY DETAIL MODAL CONTENT
+   ============================================================ */
+.story-detail-row { display: flex; gap: 12px; margin-bottom: 12px; }
+.story-detail-label {
+  min-width: 100px; font-size: 11px; font-weight: 700;
+  color: var(--text-3); text-transform: uppercase; letter-spacing: 0.5px; padding-top: 2px;
+}
+.story-detail-val { font-size: 14px; color: var(--text); }
+.story-code-badge {
+  display: inline-block; background: var(--navy-light); color: var(--navy);
+  font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 4px;
+  font-family: monospace; letter-spacing: 0.5px;
+}
+.story-headline-big {
+  font-family: var(--font-head); font-size: 20px; font-weight: 700;
+  color: var(--text); margin: 12px 0 8px; line-height: 1.3;
+}
+.story-body-text {
+  font-size: 14px; line-height: 1.7; color: var(--text-2);
+  background: var(--surface-2); padding: 12px; border-radius: 8px;
+  border-left: 3px solid var(--red);
+}
+</style>
+</head>
+<body>
+
+<!-- ========== TOP NAV ========== -->
+<header class="topnav" id="topNav">
+  <div class="topnav-left">
+    <button class="hamburger" id="sidebarToggle" title="Toggle Sidebar">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="brand">
+      <div class="brand-icon">📰</div>
+      <div class="brand-text">
+        <span class="brand-name">ePrabha</span>
+        <span class="brand-sub">Admin Portal</span>
+      </div>
+    </div>
+  </div>
+  <div class="topnav-center">
+    <div class="publication-badge">
+      <span class="pub-label">Publication:</span>
+      <span class="pub-name" id="pubName">Kannada Prabha</span>
+    </div>
+    <div class="live-date" id="liveDate"></div>
+  </div>
+  <div class="topnav-right">
+    <div class="lang-switcher">
+      <select id="langSelect" title="Select Language">
+        <option value="kn">ಕನ್ನಡ</option>
+        <option value="en" selected>English</option>
+        <option value="hi">हिन्दी</option>
+        <option value="ta">தமிழ்</option>
+        <option value="te">తెలుగు</option>
+        <option value="mr">मराठी</option>
+        <option value="ml">മലയാളം</option>
+      </select>
+    </div>
+    <div class="notif-btn" title="Notifications">
+      🔔 <span class="notif-badge">4</span>
+    </div>
+    <div class="admin-avatar" id="adminAvatar">
+      <div class="avatar-img">A</div>
+      <div class="avatar-info">
+        <span class="avatar-name">Admin</span>
+        <span class="avatar-role">Super Admin</span>
+      </div>
+      <span class="avatar-caret">▾</span>
+    </div>
+  </div>
+</header>
+
+<!-- ========== SIDEBAR ========== -->
+<aside class="sidebar" id="sidebar">
+  <nav class="sidebar-nav">
+    <div class="nav-group">
+      <div class="nav-group-label">Main</div>
+      <a class="nav-item active" data-view="dashboard" href="#">
+        <span class="nav-icon">⊞</span>
+        <span class="nav-label" data-i18n="nav_dashboard">Dashboard</span>
+      </a>
+      <a class="nav-item" data-view="editions" href="#">
+        <span class="nav-icon">📋</span>
+        <span class="nav-label" data-i18n="nav_editions">Editions</span>
+      </a>
+      <a class="nav-item" data-view="viewer" href="#">
+        <span class="nav-icon">📰</span>
+        <span class="nav-label" data-i18n="nav_viewer">Newspaper Viewer</span>
+      </a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label" data-i18n="nav_group_reporters">Reporters</div>
+      <a class="nav-item" data-view="reporters" href="#">
+        <span class="nav-icon">👥</span>
+        <span class="nav-label" data-i18n="nav_reporters">Reporter Management</span>
+        <span class="nav-badge" id="onlineBadge">0</span>
+      </a>
+      <a class="nav-item" data-view="stories" href="#">
+        <span class="nav-icon">✏️</span>
+        <span class="nav-label" data-i18n="nav_stories">Story Bank</span>
+        <span class="nav-badge warn">12</span>
+      </a>
+      <a class="nav-item" data-view="media" href="#">
+        <span class="nav-icon">🖼️</span>
+        <span class="nav-label" data-i18n="nav_media">Media Manager</span>
+      </a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label" data-i18n="nav_group_admin">Administration</div>
+      <a class="nav-item" data-view="districts" href="#">
+        <span class="nav-icon">🗺️</span>
+        <span class="nav-label" data-i18n="nav_districts">Districts</span>
+      </a>
+      <a class="nav-item" data-view="settings" href="#">
+        <span class="nav-icon">⚙️</span>
+        <span class="nav-label" data-i18n="nav_settings">Settings</span>
+      </a>
+    </div>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="sidebar-user">
+      <div class="su-avatar">A</div>
+      <div class="su-info">
+        <div class="su-name">Admin User</div>
+        <div class="su-email">admin@eprabha.in</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ========== MAIN CONTENT ========== -->
+<main class="main-content" id="mainContent">
+
+  <!-- ===== DASHBOARD VIEW ===== -->
+  <div class="view active" id="view-dashboard">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title" data-i18n="dash_title">Dashboard</h1>
+        <p class="page-sub" id="dashSub">Today's edition overview — Wednesday, 15 April 2026</p>
+      </div>
+      <div class="page-actions">
+        <button class="btn btn-outline" onclick="printDashboard()">🖨️ <span data-i18n="btn_print">Print Report</span></button>
+        <button class="btn btn-primary" onclick="refreshAll()">↻ <span data-i18n="btn_refresh">Refresh</span></button>
+      </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="stats-row">
+      <div class="stat-card" style="--accent:#c41230">
+        <div class="stat-icon">👥</div>
+        <div class="stat-val" id="stat-reporters">47</div>
+        <div class="stat-label" data-i18n="stat_reporters">Active Reporters</div>
+        <div class="stat-sub" style="color:#22c55e">↑ 3 online now</div>
+      </div>
+      <div class="stat-card" style="--accent:#0a2463">
+        <div class="stat-icon">✏️</div>
+        <div class="stat-val" id="stat-stories">284</div>
+        <div class="stat-label" data-i18n="stat_stories">Stories Submitted</div>
+        <div class="stat-sub" style="color:#f59e0b">12 pending review</div>
+      </div>
+      <div class="stat-card" style="--accent:#065f46">
+        <div class="stat-icon">📰</div>
+        <div class="stat-val" id="stat-editions">31</div>
+        <div class="stat-label" data-i18n="stat_editions">Editions Published</div>
+        <div class="stat-sub" style="color:#22c55e">↑ All districts live</div>
+      </div>
+      <div class="stat-card" style="--accent:#7c2d12">
+        <div class="stat-icon">🖼️</div>
+        <div class="stat-val" id="stat-media">1,248</div>
+        <div class="stat-label" data-i18n="stat_media">Media Files</div>
+        <div class="stat-sub" style="color:#6b7280">Today: 64 uploaded</div>
+      </div>
+    </div>
+
+    <!-- District Editions Grid -->
+    <div class="section-header">
+      <h2 class="section-title" data-i18n="sect_editions">Today's Editions</h2>
+      <div class="section-controls">
+        <input class="search-input" id="editionSearch" placeholder="Search district..." oninput="filterEditions(this.value)">
+        <select class="filter-select" id="regionFilter" onchange="filterByRegion(this.value)">
+          <option value="">All Regions</option>
+          <option value="bengaluru">Bengaluru</option>
+          <option value="mysuru">Mysuru</option>
+          <option value="hubballi">Hubballi-Dharwad</option>
+          <option value="kalburgi">Kalburgi</option>
+          <option value="davanagere">Davanagere</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Region: Bengaluru -->
+    <div class="region-block" data-region="bengaluru">
+      <div class="region-heading"><span class="region-line"></span>BENGALURU<span class="region-line"></span></div>
+      <div class="editions-grid" id="grid-bengaluru"></div>
+    </div>
+
+    <!-- Region: Mysuru -->
+    <div class="region-block" data-region="mysuru">
+      <div class="region-heading"><span class="region-line"></span>MYSURU<span class="region-line"></span></div>
+      <div class="editions-grid" id="grid-mysuru"></div>
+    </div>
+
+    <!-- Region: Davanagere -->
+    <div class="region-block" data-region="davanagere">
+      <div class="region-heading"><span class="region-line"></span>DAVANAGERE<span class="region-line"></span></div>
+      <div class="editions-grid" id="grid-davanagere"></div>
+    </div>
+
+    <!-- Region: Hubballi-Dharwad -->
+    <div class="region-block" data-region="hubballi">
+      <div class="region-heading"><span class="region-line"></span>HUBBALLI-DHARWAD<span class="region-line"></span></div>
+      <div class="editions-grid" id="grid-hubballi"></div>
+    </div>
+
+    <!-- Region: Kalburgi -->
+    <div class="region-block" data-region="kalburgi">
+      <div class="region-heading"><span class="region-line"></span>KALBURGI<span class="region-line"></span></div>
+      <div class="editions-grid" id="grid-kalburgi"></div>
+    </div>
+  </div>
+
+  <!-- ===== REPORTER MANAGEMENT VIEW ===== -->
+  <div class="view" id="view-reporters">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title" data-i18n="rep_title">Reporter Management</h1>
+        <p class="page-sub">Logged-in reporters and assignment status</p>
+      </div>
+      <div class="page-actions">
+        <button class="btn btn-outline" onclick="exportReporters()">⬇ Export CSV</button>
+        <button class="btn btn-primary" onclick="showAddReporter()">+ Add Reporter</button>
+      </div>
+    </div>
+
+    <div class="reporter-filters">
+      <div class="filter-pills">
+        <button class="pill active" data-filter="all" onclick="filterReporters('all',this)">All Reporters</button>
+        <button class="pill" data-filter="online" onclick="filterReporters('online',this)">🟢 Online</button>
+        <button class="pill" data-filter="submitted" onclick="filterReporters('submitted',this)">Submitted</button>
+        <button class="pill" data-filter="pending" onclick="filterReporters('pending',this)">⏳ Pending</button>
+      </div>
+      <input class="search-input" id="reporterSearch" placeholder="Search reporter..." oninput="searchReporters(this.value)">
+    </div>
+
+    <div class="table-card">
+      <table class="data-table" id="reporterTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Reporter Name</th>
+            <th>District</th>
+            <th>Login Time</th>
+            <th>Language</th>
+            <th>Stories</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="reporterTbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ===== STORY BANK VIEW ===== -->
+  <div class="view" id="view-stories">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Story Bank</h1>
+        <p class="page-sub">All submitted stories with codes and status</p>
+      </div>
+      <div class="page-actions">
+        <button class="btn btn-outline" onclick="exportStories()">⬇ Export</button>
+      </div>
+    </div>
+
+    <div class="reporter-filters">
+      <div class="filter-pills">
+        <button class="pill active" data-sf="all" onclick="filterStories('all',this)">All</button>
+        <button class="pill" data-sf="submitted" onclick="filterStories('submitted',this)">Submitted</button>
+        <button class="pill" data-sf="approved" onclick="filterStories('approved',this)">✓ Approved</button>
+        <button class="pill" data-sf="rejected" onclick="filterStories('rejected',this)">✗ Rejected</button>
+        <button class="pill" data-sf="archive" onclick="filterStories('archive',this)">Archive</button>
+      </div>
+      <input class="search-input" id="storySearch" placeholder="Search by headline or code..." oninput="searchStories(this.value)">
+    </div>
+
+    <div class="table-card">
+      <table class="data-table" id="storyTable">
+        <thead>
+          <tr>
+            <th>Story Code</th>
+            <th>Headline</th>
+            <th>Reporter</th>
+            <th>District</th>
+            <th>Language</th>
+            <th>Words</th>
+            <th>Submitted</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="storyTbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ===== MEDIA VIEW ===== -->
+  <div class="view" id="view-media">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Media Manager</h1>
+        <p class="page-sub">Photo and video files uploaded by reporters</p>
+      </div>
+      <div class="page-actions">
+        <button class="btn btn-primary">⬆ Upload Media</button>
+      </div>
+    </div>
+    <div class="media-grid" id="mediaGrid"></div>
+  </div>
+
+  <!-- ===== SETTINGS VIEW ===== -->
+  <div class="view" id="view-settings">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Settings</h1>
+        <p class="page-sub">Portal configuration and preferences</p>
+      </div>
+    </div>
+    <div class="settings-grid">
+      <div class="settings-card">
+        <h3>Publication Settings</h3>
+        <div class="form-group">
+          <label>Publication Name</label>
+          <input type="text" class="form-input" value="Kannada Prabha" id="settingPubName">
+        </div>
+        <div class="form-group">
+          <label>Default Language</label>
+          <select class="form-input" id="settingLang">
+            <option value="kn">Kannada</option>
+            <option value="en">English</option>
+            <option value="hi">Hindi</option>
+            <option value="ta">Tamil</option>
+            <option value="te">Telugu</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Edition Date Format</label>
+          <select class="form-input">
+            <option>DD-MM-YYYY</option>
+            <option>YYYY-MM-DD</option>
+            <option>MM/DD/YYYY</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" onclick="saveSettings()">Save Settings</button>
+      </div>
+      <div class="settings-card">
+        <h3>Change Password</h3>
+        <div class="form-group">
+          <label>Old Password</label>
+          <input type="password" class="form-input" placeholder="Enter old password">
+        </div>
+        <div class="form-group">
+          <label>New Password</label>
+          <input type="password" class="form-input" placeholder="Enter new password">
+        </div>
+        <div class="form-group">
+          <label>Confirm Password</label>
+          <input type="password" class="form-input" placeholder="Re-enter new password">
+        </div>
+        <button class="btn btn-primary">Update Password</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== DISTRICTS VIEW ===== -->
+  <div class="view" id="view-districts">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Districts</h1>
+        <p class="page-sub">Manage district-wise editions and reporter assignments</p>
+      </div>
+      <div class="page-actions">
+        <button class="btn btn-primary">+ Add District</button>
+      </div>
+    </div>
+    <div class="districts-list" id="districtsList"></div>
+  </div>
+
+</main>
+
+<!-- ========== NEWSPAPER VIEWER MODAL ========== -->
+<div class="viewer-overlay" id="viewerOverlay" onclick="closeViewer(event)">
+  <div class="viewer-modal" id="viewerModal">
+    <div class="viewer-header">
+      <div class="viewer-header-left">
+        <select class="viewer-district-select" id="viewerDistrictSelect" onchange="loadEdition(this.value)"></select>
+        <div class="viewer-edition-info" id="viewerEditionInfo"></div>
+      </div>
+      <div class="viewer-page-nav">
+        <button class="vpn-btn" id="vPrevPage" onclick="changePage(-1)">‹</button>
+        <div class="vpn-pages" id="vpnPages"></div>
+        <button class="vpn-btn" id="vNextPage" onclick="changePage(1)">›</button>
+      </div>
+      <div class="viewer-header-right">
+        <button class="vhdr-btn" onclick="printNewspaper()" title="Print">🖨️</button>
+        <button class="vhdr-btn" onclick="downloadNewspaper()" title="Download PDF">⬇</button>
+        <button class="vhdr-btn" onclick="zoomIn()" title="Zoom In">⊕</button>
+        <button class="vhdr-btn" onclick="zoomOut()" title="Zoom Out">⊖</button>
+        <button class="vhdr-btn close-btn" onclick="closeViewerBtn()" title="Close">✕</button>
+      </div>
+    </div>
+    <div class="viewer-body">
+      <!-- Thumbnail Sidebar -->
+      <div class="viewer-sidebar">
+        <div class="vs-label">Thumbnails</div>
+        <div class="vs-thumbs" id="vsThumbs"></div>
+      </div>
+      <!-- Newspaper Page -->
+      <div class="viewer-page-area" id="viewerPageArea">
+        <div class="newspaper-wrap" id="newspaperWrap">
+          <div class="newspaper-page" id="newspaperPage"></div>
+        </div>
+      </div>
+    </div>
+    <div class="viewer-footer">
+      <div class="vf-dots" id="vfDots"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== STORY DETAIL MODAL ========== -->
+<div class="modal-overlay" id="storyModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="modalStoryTitle">Story Details</h3>
+      <button class="modal-close" onclick="closeModal('storyModal')">✕</button>
+    </div>
+    <div class="modal-body" id="modalStoryBody"></div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('storyModal')">Close</button>
+      <button class="btn btn-success" onclick="approveStory()">✓ Approve</button>
+      <button class="btn btn-danger" onclick="rejectStory()">✗ Reject</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== TOAST ========== -->
+<div class="toast-container" id="toastContainer"></div>
+
+
+
+<script>
+// ============================================================
+//  ePrabha — data.js
+//  All application data: districts, reporters, stories, media
+// ============================================================
+
+// -------- DISTRICT DATA --------
+const DISTRICTS = [
+  // Bengaluru Region
+  { id:'blr-city',   name:'Bengaluru City',  nameKn:'ಬೆಂಗಳೂರು ನಗರ',  region:'bengaluru', lang:'kn', pages:16, reporters:8,  status:'live', edition:'BNG' },
+  { id:'blr-rural',  name:'Bengaluru Rural', nameKn:'ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ', region:'bengaluru', lang:'kn', pages:12, reporters:5, status:'live', edition:'BNGR' },
+  { id:'tumakuru',   name:'Tumakuru',        nameKn:'ತುಮಕೂರು',        region:'bengaluru', lang:'kn', pages:8,  reporters:4,  status:'live', edition:'TMK' },
+  { id:'chikkaballapur', name:'Chikkaballapur', nameKn:'ಚಿಕ್ಕಬಳ್ಳಾಪುರ', region:'bengaluru', lang:'kn', pages:6, reporters:3, status:'live', edition:'CBP' },
+  // Mysuru Region
+  { id:'mysuru-city',  name:'Mysore City',    nameKn:'ಮೈಸೂರು ನಗರ',    region:'mysuru', lang:'kn', pages:12, reporters:6, status:'live', edition:'MYS' },
+  { id:'mysuru-rural', name:'Mysore Rural',   nameKn:'ಮೈಸೂರು ಗ್ರಾಮಾಂತರ', region:'mysuru', lang:'kn', pages:8, reporters:4, status:'live', edition:'MYSR' },
+  { id:'chamarajanagar', name:'Chamarajanagar', nameKn:'ಚಾಮರಾಜನಗರ',  region:'mysuru', lang:'kn', pages:6, reporters:3, status:'live', edition:'CMJ' },
+  { id:'hassan',       name:'Hassan',          nameKn:'ಹಾಸನ',          region:'mysuru', lang:'kn', pages:8, reporters:4, status:'live', edition:'HSN' },
+  { id:'mandya',       name:'Mandya',          nameKn:'ಮಂಡ್ಯ',          region:'mysuru', lang:'kn', pages:6, reporters:3, status:'live', edition:'MDY' },
+  { id:'kolar',        name:'Kolar',           nameKn:'ಕೋಲಾರ',          region:'mysuru', lang:'kn', pages:6, reporters:3, status:'live', edition:'KLR' },
+  { id:'chikkamagaluru', name:'Chikkamagaluru', nameKn:'ಚಿಕ್ಕಮಗಳೂರು', region:'mysuru', lang:'kn', pages:6, reporters:3, status:'live', edition:'CKM' },
+  // Davanagere Region
+  { id:'davanagere',   name:'Davanagere',      nameKn:'ದಾವಣಗೆರೆ',      region:'davanagere', lang:'kn', pages:10, reporters:5, status:'live', edition:'DAVANA' },
+  { id:'chitradurga',  name:'Chitradurga',     nameKn:'ಚಿತ್ರದುರ್ಗ',    region:'davanagere', lang:'kn', pages:6, reporters:3, status:'live', edition:'CTD' },
+  { id:'shivamogga',   name:'Shivamogga',      nameKn:'ಶಿವಮೊಗ್ಗ',      region:'davanagere', lang:'kn', pages:8, reporters:4, status:'live', edition:'SMG' },
+  // Hubballi-Dharwad Region
+  { id:'hubballi',     name:'Hubballi',        nameKn:'ಹುಬ್ಬಳ್ಳಿ',      region:'hubballi', lang:'kn', pages:12, reporters:6, status:'live', edition:'HBL' },
+  { id:'gadag',        name:'Gadag',           nameKn:'ಗದಗ',           region:'hubballi', lang:'kn', pages:6, reporters:3, status:'live', edition:'GDG' },
+  { id:'ballary',      name:'Ballary',         nameKn:'ಬಳ್ಳಾರಿ',        region:'hubballi', lang:'kn', pages:8, reporters:4, status:'live', edition:'BLY' },
+  { id:'koppal',       name:'Koppal',          nameKn:'ಕೊಪ್ಪಳ',         region:'hubballi', lang:'kn', pages:6, reporters:3, status:'live', edition:'KPL' },
+  { id:'haveri',       name:'Haveri',          nameKn:'ಹಾವೇರಿ',         region:'hubballi', lang:'kn', pages:6, reporters:3, status:'live', edition:'HVR' },
+  { id:'uttara-kannada', name:'Uttara Kannada', nameKn:'ಉತ್ತರ ಕನ್ನಡ',  region:'hubballi', lang:'kn', pages:6, reporters:3, status:'live', edition:'UTK' },
+  // Kalburgi Region
+  { id:'kalburgi',     name:'Kalburgi',        nameKn:'ಕಲಬುರಗಿ',       region:'kalburgi', lang:'kn', pages:8, reporters:4, status:'live', edition:'KBG' },
+  { id:'bidar',        name:'Bidar',           nameKn:'ಬೀದರ್',          region:'kalburgi', lang:'kn', pages:6, reporters:3, status:'live', edition:'BDR' },
+  { id:'raichur',      name:'Raichur',         nameKn:'ರಾಯಚೂರು',       region:'kalburgi', lang:'kn', pages:6, reporters:3, status:'live', edition:'RCR' },
+  { id:'yadgir',       name:'Yadgir',          nameKn:'ಯಾದಗಿರಿ',       region:'kalburgi', lang:'kn', pages:6, reporters:3, status:'live', edition:'YDG' },
+  { id:'vijayapura',   name:'Vijayapura',      nameKn:'ವಿಜಯಪುರ',       region:'kalburgi', lang:'kn', pages:6, reporters:3, status:'live', edition:'VJP' },
+  { id:'bagalkot',     name:'Bagalkot',        nameKn:'ಬಾಗಲಕೋಟೆ',      region:'kalburgi', lang:'kn', pages:6, reporters:3, status:'live', edition:'BGL' },
+  { id:'belagavi',     name:'Belagavi',        nameKn:'ಬೆಳಗಾವಿ',       region:'kalburgi', lang:'kn', pages:8, reporters:4, status:'live', edition:'BLG' },
+];
+
+// -------- REPORTER DATA --------
+const REPORTERS = [
+  { id:1, name:'Ravishankar M K',    district:'davanagere', code:'KANKGP', lang:'kn', login:'08:12:45', stories:3, submitted:2, status:'online',   lastStory:'20:27:34' },
+  { id:2, name:'Priya Sharma',       district:'mysuru-city', code:'MYSGP1', lang:'kn', login:'07:55:20', stories:5, submitted:5, status:'submitted', lastStory:'18:45:00' },
+  { id:3, name:'Suresh Kumar H',     district:'bengaluru-city', code:'BLRGP2', lang:'kn', login:'09:00:10', stories:4, submitted:3, status:'online', lastStory:'21:02:11' },
+  { id:4, name:'Lakshmi Devi',       district:'hubballi',   code:'HBLGP1', lang:'kn', login:'08:30:00', stories:2, submitted:2, status:'submitted', lastStory:'17:30:00' },
+  { id:5, name:'Girish Patil',       district:'gadag',      code:'GDGGP1', lang:'kn', login:'09:15:33', stories:3, submitted:1, status:'online',   lastStory:'20:55:12' },
+  { id:6, name:'Anitha Reddy',       district:'ballary',    code:'BLYGP1', lang:'kn', login:'08:45:00', stories:6, submitted:6, status:'offline',  lastStory:'16:20:00' },
+  { id:7, name:'Mohammed Irfan',     district:'kalburgi',   code:'KBGGP1', lang:'ur', login:'07:40:00', stories:4, submitted:4, status:'submitted', lastStory:'18:10:00' },
+  { id:8, name:'Venkatesh Rao',      district:'davanagere', code:'DAAGP2', lang:'kn', login:'08:00:00', stories:2, submitted:0, status:'pending',  lastStory:'-' },
+  { id:9, name:'Savitha Nair',       district:'mysuru-rural', code:'MYRGP1', lang:'kn', login:'09:20:00', stories:3, submitted:3, status:'submitted', lastStory:'19:45:30' },
+  { id:10, name:'Raju Gowda',        district:'hassan',     code:'HSNGP1', lang:'kn', login:'08:10:00', stories:4, submitted:4, status:'offline',  lastStory:'17:00:00' },
+  { id:11, name:'Deepa Kulkarni',    district:'belagavi',   code:'BLGGP1', lang:'mr', login:'09:05:00', stories:5, submitted:5, status:'submitted', lastStory:'20:15:00' },
+  { id:12, name:'Harish Shetty',     district:'uttara-kannada', code:'UTKGP1', lang:'kn', login:'08:50:00', stories:3, submitted:2, status:'online', lastStory:'21:10:00' },
+  { id:13, name:'Kavitha Gowda',     district:'tumakuru',   code:'TMKGP1', lang:'kn', login:'07:30:00', stories:6, submitted:6, status:'offline',  lastStory:'15:30:00' },
+  { id:14, name:'Sanjay Patnaik',    district:'chitradurga', code:'CTDGP1', lang:'kn', login:'08:25:00', stories:3, submitted:3, status:'submitted', lastStory:'18:55:00' },
+  { id:15, name:'Rekha Maniyar',     district:'haveri',     code:'HVRGP1', lang:'kn', login:'09:10:00', stories:2, submitted:1, status:'online',   lastStory:'20:40:00' },
+];
+
+// -------- STORY DATA --------
+const STORIES = [
+  { code:'C-1-1-BNG1261-904604', headline:'ಸಮಸಮಾಜಕ್ಕೆ ಸಂವಿಧಾನ ಭದ್ರ ಬುನಾದಿ: ಡಿಸಿ', reporter:'Ravishankar M K', district:'davanagere', lang:'kn', words:450, time:'20:27:34', status:'submitted', category:'Print', template:'Body' },
+  { code:'C-1-1-BNG1261-904573', headline:'ಅಂಬೇಡ್ಕರ್ ಜಯಂತಿ: ಮಹಿಳಾ ಸಬಲೀಕರಣಕ್ಕೆ ಈ ದಿನ ಅರ್ಪಿಸಲಾಯಿತು', reporter:'Ravishankar M K', district:'davanagere', lang:'kn', words:380, time:'20:07:54', status:'approved', category:'Print', template:'Flash' },
+  { code:'C-1-2-MYS1142-802341', headline:'ರಾಜ್ಯ ಸರ್ಕಾರದ ಹೊಸ ಕೃಷಿ ನೀತಿ ಜಾರಿ', reporter:'Priya Sharma', district:'mysuru-city', lang:'kn', words:520, time:'18:45:00', status:'approved', category:'Print', template:'Body' },
+  { code:'C-1-3-HBL1054-701234', headline:'ಹುಬ್ಬಳ್ಳಿ-ಧಾರವಾಡ ಮಹಾನಗರ ಪಾಲಿಕೆ ಬಜೆಟ್ ಘೋಷಣೆ', reporter:'Lakshmi Devi', district:'hubballi', lang:'kn', words:680, time:'17:30:00', status:'submitted', category:'Print', template:'Body' },
+  { code:'C-1-4-BLR2201-601122', headline:'Bengaluru Metro Phase 3 Inaugurated by CM', reporter:'Suresh Kumar H', district:'blr-city', lang:'en', words:420, time:'21:02:11', status:'submitted', category:'Print', template:'Flash' },
+  { code:'C-1-5-GDG0934-500877', headline:'ಗದಗ ಜಿಲ್ಲೆಯಲ್ಲಿ ಬರಗಾಲ ಪರಿಹಾರ ಕ್ರಮಗಳು', reporter:'Girish Patil', district:'gadag', lang:'kn', words:310, time:'20:55:12', status:'pending', category:'Print', template:'Body' },
+  { code:'C-1-6-KBG1187-400432', headline:'ಕಲಬುರಗಿ: ಹೊಸ ಮೆಡಿಕಲ್ ಕಾಲೇಜಿಗೆ ಅನುಮತಿ', reporter:'Mohammed Irfan', district:'kalburgi', lang:'kn', words:290, time:'18:10:00', status:'approved', category:'Print', template:'Body' },
+  { code:'C-1-7-BLY1399-300654', headline:'ಬಳ್ಳಾರಿ ಗಣಿ ಪ್ರದೇಶದಲ್ಲಿ ಅಭಿವೃದ್ಧಿ ಕಾಮಗಾರಿ', reporter:'Anitha Reddy', district:'ballary', lang:'kn', words:445, time:'16:20:00', status:'archive', category:'Print', template:'Body' },
+  { code:'C-1-8-HSN0876-200321', headline:'ಹಾಸನ ಜಿಲ್ಲೆಯ ಪ್ರವಾಸೋದ್ಯಮ ಉತ್ಸವ', reporter:'Raju Gowda', district:'hassan', lang:'kn', words:380, time:'17:00:00', status:'archive', category:'Print', template:'Flash' },
+  { code:'C-1-9-BLG1543-100876', headline:'बेलगाम में नई सड़क निर्माण योजना शुरू', reporter:'Deepa Kulkarni', district:'belagavi', lang:'hi', words:340, time:'20:15:00', status:'submitted', category:'Print', template:'Body' },
+  { code:'C-1-10-UTK0654-000543', headline:'ಉತ್ತರ ಕನ್ನಡ: ಪಶ್ಚಿಮ ಘಟ್ಟದಲ್ಲಿ ಹಸಿರು ಮರ ನಾಟಿ', reporter:'Harish Shetty', district:'uttara-kannada', lang:'kn', words:265, time:'21:10:00', status:'submitted', category:'Print', template:'Body' },
+  { code:'C-1-11-TMK1102-900234', headline:'ತುಮಕೂರು: ಸಿದ್ಧಗಂಗಾ ಮಠಕ್ಕೆ ಭಕ್ತರ ದಂಡು', reporter:'Kavitha Gowda', district:'tumakuru', lang:'kn', words:490, time:'15:30:00', status:'rejected', category:'Print', template:'Flash' },
+  { code:'C-1-12-HVR0432-800123', headline:'ಹಾವೇರಿ ಜಿಲ್ಲೆ: ಸಾವಯವ ಕೃಷಿ ಪ್ರೋತ್ಸಾಹ', reporter:'Rekha Maniyar', district:'haveri', lang:'kn', words:315, time:'20:40:00', status:'pending', category:'Print', template:'Body' },
+];
+
+// -------- MEDIA DATA --------
+const MEDIA_FILES = [
+  { id:1, name:'15 HRR. 01 A_416.jpg', size:'4624x2608', reporter:'Ravishankar M K', center:'Bangalore (Center)', district:'davanagere', caption:'15 HRR.', type:'photo', date:'15-04-2026' },
+  { id:2, name:'15 HRR. 01_931.jpg',   size:'1078x1022', reporter:'Ravishankar M K', center:'Bangalore (Center)', district:'davanagere', caption:'15 HRR.', type:'photo', date:'15-04-2026' },
+  { id:3, name:'111614 HRR 3 A_58.JPG', size:'1385x668', reporter:'Ravishankar M K', center:'Bangalore (Center)', district:'davanagere', caption:'14', type:'photo', date:'15-04-2026' },
+  { id:4, name:'111614 HRR 03_323.JPG', size:'3895x1571', reporter:'Ravishankar M K', center:'Bangalore (Center)', district:'davanagere', caption:'14', type:'photo', date:'15-04-2026' },
+  { id:5, name:'MYS_event_01.jpg', size:'3200x2400', reporter:'Priya Sharma', center:'Mysuru (Center)', district:'mysuru-city', caption:'Mysuru event', type:'photo', date:'15-04-2026' },
+  { id:6, name:'HBL_inauguration.jpg', size:'4000x2250', reporter:'Lakshmi Devi', center:'Hubballi (Center)', district:'hubballi', caption:'Inauguration', type:'photo', date:'15-04-2026' },
+  { id:7, name:'BLR_metro_launch.jpg', size:'5472x3648', reporter:'Suresh Kumar H', center:'Bengaluru (Center)', district:'blr-city', caption:'Metro launch', type:'photo', date:'15-04-2026' },
+  { id:8, name:'GDG_drought_relief.jpg', size:'2048x1536', reporter:'Girish Patil', center:'Gadag (Center)', district:'gadag', caption:'Drought relief', type:'photo', date:'15-04-2026' },
+];
+
+// -------- NEWSPAPER PAGE CONTENT --------
+// Generates newspaper page content for a given district & language
+const PAGE_CONTENT = {
+  davanagere: {
+    nameplate: { en: 'Davanagere', kn: '02 ದಾವಣಗೆರೆ' },
+    weather: { city: 'Davanagere', max: 37, min: 23 },
+    pages: [
+      {
+        topStory: { hl: 'ಸಮಸಮಾಜಕ್ಕೆ ಸಂವಿಧಾನ ಭದ್ರ ಬುನಾದಿ: ಡಿಸಿ', body: 'ಜಿಲ್ಲಾಧಿಕಾರಿ ನೇತೃತ್ವದ ಡಾ.ಅಂಬೇಡ್ಕರ್ ಜಯಂತಿಯಲ್ಲಿ ಗಂಗಾಧರ ಸ್ವಾಮಿ | ನೀತಿ ಸಮಿತಿ ಜಾರಿ ಬಗ್ಗೆ ಚರ್ಚೆ ನಡೆಸಿ ಆರೋಪ. ಜನರ ನಡುವೆ ಭಾಷಣ ಮಾಡಿ ಪ್ರೇರಣೆ ನೀಡಿದ ಜಿಲ್ಲಾಧಿಕಾರಿ. ಸಂವಿಧಾನದ ಮೌಲ್ಯಗಳನ್ನು ಎತ್ತಿಹಿಡಿಯಲು ಎಲ್ಲರೂ ಪ್ರತಿಜ್ಞೆ ಮಾಡಿದರು.', byline: 'ನಮ್ಮ ವರದಿಗಾರ' },
+        stories: [
+          { hl: 'ಅಂಬೇಡ್ಕರ್ ಜಯಂತಿ: ಮಹಿಳಾ ಸಬಲೀಕರಣ', body: 'ದಾವಣಗೆರೆ ಜಿಲ್ಲೆಯಲ್ಲಿ ಡಾ.ಬಿ.ಆರ್.ಅಂಬೇಡ್ಕರ್ ಅವರ ೧೩೫ನೇ ಜನ್ಮ ಜಯಂತಿ ಅಂಗವಾಗಿ ವಿವಿಧ ಕಾರ್ಯಕ್ರಮಗಳು ನಡೆದವು. ಶಿಕ್ಷಣ ಇಲಾಖೆ ವತಿಯಿಂದ ವಿಶೇಷ ಉಪನ್ಯಾಸ ಹಮ್ಮಿಕೊಳ್ಳಲಾಯಿತು.', byline: 'ನಮ್ಮ ವರದಿಗಾರ' },
+          { hl: 'ಬೂನಾವಣೆ ವೇಳೆ ೧೨೨ ಹೆರೂ ಕ್ಷೀಬಿಟ್ಟ ಸ್ಥಿರಾಲ್ಲ', body: 'ಚಳ್ಳಕೆರೆ ತಾಲ್ಲೂಕು ಕ್ಷಾರ ನೀರಿಗೆ ಅಧ್ಯಕ್ಷ ಎ.ಎಸ್.ಸೋಗ್ನೂರ್ ಅನ್ನೋನಾಟ. ನಿಲ್ಲದ ಮಳೆ ನಡುವೆ ರೈತರ ಬೆಳೆ ಹಾನಿ. ಜಿಲ್ಲಾಡಳಿತ ಸರ್ವೆ ನಡೆಸಲಿದೆ.', byline: 'ವಿ.ಕ. ವರದಿ' },
+          { hl: 'ಅಂಬೇಡ್ಕರ್ ಜಯಂತಿ: ಮ್ಯೂಸಿಯಂ ಅಭಿವೃದ್ಧಿ', body: 'ಜಿಲ್ಲಾ ಕೇಂದ್ರದಲ್ಲಿ ಹೊಸ ಮ್ಯೂಸಿಯಂ ನಿರ್ಮಾಣಕ್ಕೆ ಚಾಲನೆ ಸಿಕ್ಕಿದೆ. ಸ್ಥಳೀಯ ಶಾಸಕರು ಅಡಿಗಲ್ಲು ಹಾಕಿದರು.', byline: 'ನಮ್ಮ ವರದಿಗಾರ' },
+        ],
+        highlight: { hl: 'ಅಂಬೇಡ್ಕರ್ ಕ್ರಮ ಮರೆಯೇ ಇಲ್ಲ: ಶ್ರೋತ', body: 'ದಾವಣಗೆರೆ ಜಿಲ್ಲಾ ಕೇಂದ್ರದಲ್ಲಿ ಅಂಬೇಡ್ಕರ್ ಪ್ರತಿಮೆಗೆ ಮಾಲಾರ್ಪಣ ಮಾಡಲಾಯಿತು.' },
+        photoStory: { hl: 'ಚಕ್ಕೇಶ್ವರ ರಥೋತ್ಸವ', caption: 'ದಾವಣಗೆರೆ ಚಕ್ಕೇಶ್ವರ ದೇವಸ್ಥಾನ ರಥೋತ್ಸವ' },
+      },
+      {
+        topStory: { hl: 'ರಾಜ್ಯ ಬಜೆಟ್‌ನಲ್ಲಿ ಜಿಲ್ಲೆಗೆ ₹೨೫೦ ಕೋಟಿ', body: 'ದಾವಣಗೆರೆ ಜಿಲ್ಲೆಗೆ ಈ ಬಾರಿ ರಾಜ್ಯ ಬಜೆಟ್‌ನಲ್ಲಿ ₹೨೫೦ ಕೋಟಿ ರೂ. ಮೀಸಲಿಡಲಾಗಿದೆ. ರಸ್ತೆ, ನೀರು, ಶಿಕ್ಷಣ ಕ್ಷೇತ್ರಗಳಿಗೆ ಆದ್ಯತೆ.', byline: 'ಹಿರಿಯ ವರದಿಗಾರ' },
+        stories: [
+          { hl: 'ದಾವಣಗೆರೆ ವಿಶ್ವವಿದ್ಯಾಲಯ ನೇಮಕಾತಿ', body: 'ದಾವಣಗೆರೆ ವಿಶ್ವವಿದ್ಯಾಲಯದಲ್ಲಿ ೪೫ ಅಧ್ಯಾಪಕ ಹುದ್ದೆಗಳಿಗೆ ಅರ್ಜಿ ಆಹ್ವಾನ. ಫೆಬ್ರವರಿ ೨೮ ಕೊನೆಯ ದಿನ.', byline: 'ನಮ್ಮ ವರದಿಗಾರ' },
+          { hl: 'ಜಲಾಶಯ ನೀರಿನ ಮಟ್ಟ ಹೆಚ್ಚಳ', body: 'ತುಂಗಭದ್ರಾ ಜಲಾಶಯದಲ್ಲಿ ನೀರಿನ ಮಟ್ಟ ಹೆಚ್ಚಾಗಿದ್ದು ರೈತರಿಗೆ ಆಶಾಭಾವ.', byline: 'ವಿ.ಕ. ವರದಿ' },
+        ],
+        highlight: { hl: 'ಮಾನವ ಹಕ್ಕುಗಳ ರಕ್ಷಣೆಗೆ ಕಾನೂನು ರೂಪ ಕೊಟ್ಟ ಅಂಬೇಡ್ಕರ್', body: 'ಅಂಬೇಡ್ಕರ್ ಅಯುಷ್ಮಾನ್ ಭಾರತ ಯೋಜನೆ ಮಿಂಚು.' },
+        photoStory: { hl: 'ಶಿಶು ಬದ್ಧ ಜೀವನಶೈಲಿಯಲ್ಲಿ ಆರೋಗ್ಯಕ್ಕೆ ಪೂರಕ', caption: 'ಉದಯಶಂಕರ ಉಪನ್ಯಾಸ' },
+      },
+      {
+        topStory: { hl: 'ದಾವಣಗೆರೆ ಹೊಸ ಬಸ್ ನಿಲ್ದಾಣ ಉದ್ಘಾಟನೆ', body: 'ನಗರದ ಮಧ್ಯ ಭಾಗದಲ್ಲಿ ₹೪೮ ಕೋಟಿ ವೆಚ್ಚದಲ್ಲಿ ನಿರ್ಮಿಸಿದ ಹೊಸ ಬಸ್ ನಿಲ್ದಾಣವನ್ನು ಸಚಿವರು ಉದ್ಘಾಟಿಸಿದರು.', byline: 'ನಮ್ಮ ವರದಿಗಾರ' },
+        stories: [
+          { hl: 'ಕಾಟನ್ ಮಿಲ್ ಕಾರ್ಮಿಕರ ಹೋರಾಟ', body: 'ದಾವಣಗೆರೆ ಕಾಟನ್ ಮಿಲ್ ಕಾರ್ಮಿಕರು ಬಾಕಿ ವೇತನಕ್ಕಾಗಿ ಅನಿರ್ದಿಷ್ಟ ಮುಷ್ಕರ ಘೋಷಿಸಿದ್ದಾರೆ.', byline: 'ನಮ್ಮ ವರದಿಗಾರ' },
+          { hl: 'ಸ್ಮಾರ್ಟ್ ಸಿಟಿ ಯೋಜನೆ ವಿಳಂಬ', body: 'ದಾವಣಗೆರೆ ಸ್ಮಾರ್ಟ್ ಸಿಟಿ ಯೋಜನೆ ಜಾರಿ ವಿಳಂಬವಾಗಿದ್ದು ನಾಗರಿಕರಲ್ಲಿ ಆಕ್ರೋಶ.', byline: 'ವಿ.ಕ. ವರದಿ' },
+        ],
+        highlight: { hl: 'ಐಎಂಡಿ ಮಳೆ ಮುನ್ಸೂಚನೆ: ಮುಂದಿನ ೪೮ ಗಂಟೆ ಮಳೆ', body: 'ಹವಾಮಾನ ಇಲಾಖೆ ಎಚ್ಚರಿಕೆ ನೀಡಿದ್ದು ರೈತರು ಸಾವಧಾನದಿಂದ ಇರಬೇಕೆಂದು ಸೂಚಿಸಿದೆ.' },
+        photoStory: { hl: 'ಗ್ರಾಮ ಪಂಚಾಯ್ತಿ ಚುನಾವಣೆ ಫಲಿತಾಂಶ', caption: 'ಗ್ರಾಮ ಪಂಚಾಯ್ತಿ ಚುನಾಯಿತ ಸದಸ್ಯರು' },
+      },
+      {
+        topStory: { hl: 'ದಾವಣಗೆರೆ ಕ್ರೀಡಾ ಅಕಾಡೆಮಿ ಉದ್ಘಾಟನೆ', body: 'ಕ್ರೀಡಾ ಸಚಿವರ ಉಪಸ್ಥಿತಿಯಲ್ಲಿ ₹೧೨ ಕೋಟಿ ವೆಚ್ಚದ ಹೊಸ ಕ್ರೀಡಾ ಅಕಾಡೆಮಿ ಉದ್ಘಾಟನೆ. ೨೦೦ ಕ್ರೀಡಾ ಪ್ರತಿಭೆಗಳಿಗೆ ಅವಕಾಶ.', byline: 'ನಮ್ಮ ವರದಿಗಾರ' },
+        stories: [
+          { hl: 'ಐ.ಟಿ ಕಂಪನಿ ಉದ್ಯೋಗ ಮೇಳ', body: 'ದಾವಣಗೆರೆಯಲ್ಲಿ ನಾಳೆ ಐ.ಟಿ ಕಂಪನಿಗಳ ಉದ್ಯೋಗ ಮೇಳ. ೫೦೦ ಉದ್ಯೋಗಗಳ ಭರ್ತಿ.', byline: 'ನಮ್ಮ ವರದಿಗಾರ' },
+          { hl: 'ಪ್ರಾಥಮಿಕ ಶಾಲೆ ಮೂಲಸೌಕರ್ಯ ಸುಧಾರಣೆ', body: 'ಜಿಲ್ಲೆಯ ೨೪೫ ಪ್ರಾಥಮಿಕ ಶಾಲೆಗಳಿಗೆ ₹೩.೮ ಕೋಟಿ ಅನುದಾನ.', byline: 'ವಿ.ಕ. ವರದಿ' },
+        ],
+        highlight: { hl: 'ರೈಲ್ವೆ ಹಳಿ ದ್ವಿಗುಣ: ದಾವಣಗೆರೆ ಅನುಕೂಲ', body: 'ಹೊಸಪೇಟೆ-ದಾವಣಗೆರೆ ರೈಲ್ವೆ ಮಾರ್ಗ ದ್ವಿಗುಣಕ್ಕೆ ಕೇಂದ್ರ ಅನುಮತಿ.' },
+        photoStory: { hl: 'ಸ್ಥಳೀಯ ಕರಕುಶಲ ಮೇಳ', caption: 'ಜಿಲ್ಲಾ ಕರಕುಶಲ ಮೇಳ ಉದ್ಘಾಟನೆ' },
+      },
+    ]
+  },
+  default: {
+    nameplate: { en: '', kn: '' },
+    weather: { city: '', max: 35, min: 24 },
+    pages: [
+      {
+        topStory: { hl: 'District Edition — Today\'s Top Story', body: 'Latest news and updates from this district. Reporters have submitted stories covering major events, government announcements, and local community news. Full coverage available in this edition.', byline: 'Staff Reporter' },
+        stories: [
+          { hl: 'Government Scheme Launch', body: 'The district administration launched a new welfare scheme benefiting farmers and rural households. Applications to be accepted at taluk offices.', byline: 'Staff Reporter' },
+          { hl: 'Infrastructure Development', body: 'Road development work worth ₹45 crore sanctioned for the district. Work to begin next month, expected completion in 18 months.', byline: 'Staff Reporter' },
+          { hl: 'Cultural Festival', body: 'Annual district cultural festival to be held next week with participation from over 200 artists from across the region.', byline: 'Staff Reporter' },
+        ],
+        highlight: { hl: 'District News Alert', body: 'Important local government announcements and community events are listed here.' },
+        photoStory: { hl: 'Community Event', caption: 'Local community gathering' },
+      }
+    ]
+  }
+};
+
+// -------- I18N TRANSLATIONS --------
+const I18N = {
+  kn: {
+    nav_dashboard: 'ಡ್ಯಾಶ್‌ಬೋರ್ಡ್', nav_editions: 'ಆವೃತ್ತಿಗಳು', nav_viewer: 'ಪತ್ರಿಕೆ ವೀಕ್ಷಕ',
+    nav_reporters: 'ವರದಿಗಾರರು', nav_stories: 'ವಾರ್ತಾ ಕೋಶ', nav_media: 'ಮಾಧ್ಯಮ',
+    nav_districts: 'ಜಿಲ್ಲೆಗಳು', nav_settings: 'ಸೆಟ್ಟಿಂಗ್‌ಗಳು',
+    nav_group_reporters: 'ವರದಿಗಾರರು', nav_group_admin: 'ಆಡಳಿತ',
+    dash_title: 'ಡ್ಯಾಶ್‌ಬೋರ್ಡ್', stat_reporters: 'ಸಕ್ರಿಯ ವರದಿಗಾರರು',
+    stat_stories: 'ಸಲ್ಲಿಸಿದ ಸುದ್ದಿಗಳು', stat_editions: 'ಪ್ರಕಟಿತ ಆವೃತ್ತಿಗಳು',
+    stat_media: 'ಮಾಧ್ಯಮ ಕಡತಗಳು', sect_editions: 'ಇಂದಿನ ಆವೃತ್ತಿಗಳು',
+    rep_title: 'ವರದಿಗಾರ ನಿರ್ವಹಣೆ',
+    btn_print: 'ಮುದ್ರಿಸಿ', btn_refresh: 'ಮರುಹೊಂದಿಸಿ',
+  },
+  en: {
+    nav_dashboard: 'Dashboard', nav_editions: 'Editions', nav_viewer: 'Newspaper Viewer',
+    nav_reporters: 'Reporter Management', nav_stories: 'Story Bank', nav_media: 'Media Manager',
+    nav_districts: 'Districts', nav_settings: 'Settings',
+    nav_group_reporters: 'Reporters', nav_group_admin: 'Administration',
+    dash_title: 'Dashboard', stat_reporters: 'Active Reporters',
+    stat_stories: 'Stories Submitted', stat_editions: 'Editions Published',
+    stat_media: 'Media Files', sect_editions: "Today's Editions",
+    rep_title: 'Reporter Management',
+    btn_print: 'Print Report', btn_refresh: 'Refresh',
+  },
+  hi: {
+    nav_dashboard: 'डैशबोर्ड', nav_editions: 'संस्करण', nav_viewer: 'समाचारपत्र दर्शक',
+    nav_reporters: 'रिपोर्टर प्रबंधन', nav_stories: 'कहानी बैंक', nav_media: 'मीडिया प्रबंधक',
+    nav_districts: 'जिले', nav_settings: 'सेटिंग',
+    nav_group_reporters: 'रिपोर्टर', nav_group_admin: 'प्रशासन',
+    dash_title: 'डैशबोर्ड', stat_reporters: 'सक्रिय रिपोर्टर',
+    stat_stories: 'प्रस्तुत समाचार', stat_editions: 'प्रकाशित संस्करण',
+    stat_media: 'मीडिया फ़ाइलें', sect_editions: 'आज के संस्करण',
+    rep_title: 'रिपोर्टर प्रबंधन',
+    btn_print: 'रिपोर्ट प्रिंट करें', btn_refresh: 'ताज़ा करें',
+  },
+  ta: {
+    nav_dashboard: 'டாஷ்போர்ட்', nav_editions: 'பதிப்புகள்', nav_viewer: 'செய்தித்தாள் காட்சி',
+    nav_reporters: 'நிருபர் மேலாண்மை', nav_stories: 'செய்தி வங்கி', nav_media: 'ஊடக மேலாளர்',
+    nav_districts: 'மாவட்டங்கள்', nav_settings: 'அமைப்புகள்',
+    nav_group_reporters: 'நிருபர்கள்', nav_group_admin: 'நிர்வாகம்',
+    dash_title: 'டாஷ்போர்ட்', stat_reporters: 'செயலில் நிருபர்கள்',
+    stat_stories: 'சமர்ப்பிக்கப்பட்ட செய்திகள்', stat_editions: 'வெளியிடப்பட்ட பதிப்புகள்',
+    stat_media: 'மீடியா கோப்புகள்', sect_editions: 'இன்றைய பதிப்புகள்',
+    rep_title: 'நிருபர் மேலாண்மை',
+    btn_print: 'அச்சிடு', btn_refresh: 'புதுப்பி',
+  },
+  te: {
+    nav_dashboard: 'డాష్‌బోర్డ్', nav_editions: 'ఎడిషన్లు', nav_viewer: 'వార్తాపత్రిక వీక్షకుడు',
+    nav_reporters: 'రిపోర్టర్ నిర్వహణ', nav_stories: 'కథల బ్యాంక్', nav_media: 'మీడియా మేనేజర్',
+    nav_districts: 'జిల్లాలు', nav_settings: 'సెట్టింగ్‌లు',
+    nav_group_reporters: 'రిపోర్టర్లు', nav_group_admin: 'నిర్వహణ',
+    dash_title: 'డాష్‌బోర్డ్', stat_reporters: 'చురుకైన రిపోర్టర్లు',
+    stat_stories: 'సమర్పించిన వార్తలు', stat_editions: 'ప్రచురించిన ఎడిషన్లు',
+    stat_media: 'మీడియా ఫైళ్ళు', sect_editions: 'నేటి ఎడిషన్లు',
+    rep_title: 'రిపోర్టర్ నిర్వహణ',
+    btn_print: 'నివేదిక ముద్రించు', btn_refresh: 'రిఫ్రెష్',
+  },
+  mr: {
+    nav_dashboard: 'डॅशबोर्ड', nav_editions: 'आवृत्त्या', nav_viewer: 'वर्तमानपत्र दर्शक',
+    nav_reporters: 'वार्ताहर व्यवस्थापन', nav_stories: 'कथा बँक', nav_media: 'मीडिया व्यवस्थापक',
+    nav_districts: 'जिल्हे', nav_settings: 'सेटिंग्ज',
+    nav_group_reporters: 'वार्ताहर', nav_group_admin: 'प्रशासन',
+    dash_title: 'डॅशबोर्ड', stat_reporters: 'सक्रिय वार्ताहर',
+    stat_stories: 'सादर केलेल्या बातम्या', stat_editions: 'प्रकाशित आवृत्त्या',
+    stat_media: 'मीडिया फाइल्स', sect_editions: 'आजच्या आवृत्त्या',
+    rep_title: 'वार्ताहर व्यवस्थापन',
+    btn_print: 'अहवाल छापा', btn_refresh: 'रिफ्रेश',
+  },
+  ml: {
+    nav_dashboard: 'ഡാഷ്ബോർഡ്', nav_editions: 'പതിപ്പുകൾ', nav_viewer: 'പത്ര വ്യൂവർ',
+    nav_reporters: 'റിപ്പോർട്ടർ മാനേജ്‌മെന്റ്', nav_stories: 'കഥ ബാങ്ക്', nav_media: 'മീഡിയ മാനേജർ',
+    nav_districts: 'ജില്ലകൾ', nav_settings: 'ക്രമീകരണങ്ങൾ',
+    nav_group_reporters: 'റിപ്പോർട്ടർമാർ', nav_group_admin: 'ഭരണം',
+    dash_title: 'ഡാഷ്ബോർഡ്', stat_reporters: 'സജീവ റിപ്പോർട്ടർമാർ',
+    stat_stories: 'സമർപ്പിച്ച വാർത്തകൾ', stat_editions: 'പ്രസിദ്ധീകരിച്ച പതിപ്പുകൾ',
+    stat_media: 'മീഡിയ ഫയലുകൾ', sect_editions: 'ഇന്നത്തെ പതിപ്പുകൾ',
+    rep_title: 'റിപ്പോർട്ടർ മാനേജ്‌മെന്റ്',
+    btn_print: 'റിപ്പോർട്ട് പ്രിന്റ് ചെയ്യുക', btn_refresh: 'പുതുക്കുക',
+  }
+};
+// ============================================================
+//  ePrabha — app.js
+//  Main application logic, UI interactions, state management
+// ============================================================
+
+'use strict';
+
+// -------- STATE --------
+let state = {
+  currentView: 'dashboard',
+  currentLang: 'en',
+  viewerOpen: false,
+  currentDistrict: 'davanagere',
+  currentPage: 0,
+  zoom: 1,
+  filteredReporters: [...REPORTERS],
+  filteredStories: [...STORIES],
+  selectedStory: null,
+  sidebarVisible: true,
+};
+
+// -------- INIT --------
+document.addEventListener('DOMContentLoaded', () => {
+  updateLiveDate();
+  setInterval(updateLiveDate, 1000);
+  buildEditionGrids();
+  buildReporterTable();
+  buildStoryTable();
+  buildMediaGrid();
+  buildDistrictsList();
+  buildViewerDistrictSelect();
+  loadEdition('davanagere');
+  applyLang('en');
+  updateOnlineBadge();
+  initNavigation();
+  initSidebarToggle();
+  checkMobile();
+  window.addEventListener('resize', checkMobile);
+});
+
+// -------- LIVE DATE --------
+function updateLiveDate() {
+  const now = new Date();
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const el = document.getElementById('liveDate');
+  if (el) {
+    el.textContent = `${days[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()} · ${now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}`;
+  }
+  const sub = document.getElementById('dashSub');
+  if (sub) {
+    sub.textContent = `Today's edition overview — ${days[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+  }
+}
+
+// -------- NAVIGATION --------
+function initNavigation() {
+  document.querySelectorAll('.nav-item[data-view]').forEach(item => {
+    item.addEventListener('click', e => {
+      e.preventDefault();
+      const view = item.getAttribute('data-view');
+      switchView(view);
+      if (window.innerWidth <= 768) {
+        document.body.classList.remove('mobile-sidebar-open');
+      }
+    });
+  });
+}
+
+function switchView(viewName) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+  const viewEl = document.getElementById('view-' + viewName);
+  if (viewEl) viewEl.classList.add('active');
+  const navEl = document.querySelector(`.nav-item[data-view="${viewName}"]`);
+  if (navEl) navEl.classList.add('active');
+  state.currentView = viewName;
+  if (viewName === 'viewer') { setTimeout(() => openViewer(state.currentDistrict), 100); }
+}
+
+// -------- SIDEBAR TOGGLE --------
+function initSidebarToggle() {
+  document.getElementById('sidebarToggle').addEventListener('click', () => {
+    if (window.innerWidth <= 768) {
+      document.body.classList.toggle('mobile-sidebar-open');
+    } else {
+      document.body.classList.toggle('sidebar-hidden');
+      state.sidebarVisible = !state.sidebarVisible;
+    }
+  });
+}
+function checkMobile() {
+  if (window.innerWidth <= 768) {
+    document.body.classList.remove('sidebar-hidden');
+  }
+}
+
+// -------- EDITIONS GRID --------
+function buildEditionGrids() {
+  const groups = {};
+  DISTRICTS.forEach(d => {
+    if (!groups[d.region]) groups[d.region] = [];
+    groups[d.region].push(d);
+  });
+  Object.entries(groups).forEach(([region, districts]) => {
+    const grid = document.getElementById('grid-' + region);
+    if (!grid) return;
+    grid.innerHTML = '';
+    districts.forEach(d => {
+      grid.appendChild(createEditionCard(d));
+    });
+  });
+}
+
+function createEditionCard(d) {
+  const todayStr = formatDateStr(new Date());
+  const card = document.createElement('div');
+  card.className = 'edition-card';
+  card.setAttribute('data-district', d.id);
+  card.setAttribute('data-region', d.region);
+  card.innerHTML = `
+    <div class="ec-header">
+      <span class="ec-district">${d.name}</span>
+      <span class="ec-lang">${langLabel(d.lang)}</span>
+    </div>
+    <div class="ec-thumbnail">
+      ${buildNewspaperSim(d)}
+    </div>
+    <div class="ec-footer">
+      <span class="ec-date">${todayStr}</span>
+      <span class="ec-status">${d.pages}pp · Live</span>
+    </div>`;
+  card.addEventListener('click', () => openViewer(d.id));
+  return card;
+}
+
+function buildNewspaperSim(d) {
+  const colors = ['#d0e4f5','#d0f5e4','#f5e4d0','#f5d0e4','#e4d0f5','#d0f0f5','#f5f0d0'];
+  const c1 = colors[Math.floor(Math.random() * colors.length)];
+  const c2 = colors[Math.floor(Math.random() * colors.length)];
+  const name = d.nameKn || d.name;
+  return `
+  <div class="np-sim">
+    <div class="np-flag"><span class="np-flag-text">${d.edition}</span></div>
+    <div style="font-size:6px;font-weight:700;color:#1a1714;margin:2px 0;text-align:center;font-family:'Noto Sans Kannada',sans-serif;overflow:hidden;height:10px;">${name}</div>
+    <div class="np-headline-big" style="width:90%;height:6px;"></div>
+    <div class="np-headline-mid" style="width:70%;height:4px;margin-top:1px;background:#333;"></div>
+    <div class="np-cols" style="flex:1;gap:2px;margin-top:3px;">
+      <div class="np-col">
+        <div class="np-img-block" style="height:28px;background:linear-gradient(135deg,${c1},${c2});"></div>
+        <div class="np-line" style="height:2px;margin-top:2px;"></div>
+        <div class="np-line" style="height:2px;width:80%;"></div>
+        <div class="np-line" style="height:2px;"></div>
+        <div class="np-line" style="height:2px;width:70%;"></div>
+        <div class="np-line" style="height:2px;"></div>
+        <div class="np-line" style="height:2px;width:85%;"></div>
+      </div>
+      <div class="np-col">
+        <div class="np-line" style="height:2px;"></div>
+        <div class="np-line" style="height:2px;width:80%;"></div>
+        <div class="np-img-block-2" style="height:22px;margin:2px 0;"></div>
+        <div class="np-line" style="height:2px;"></div>
+        <div class="np-line" style="height:2px;width:75%;"></div>
+        <div class="np-line" style="height:2px;"></div>
+        <div class="np-line" style="height:2px;width:90%;"></div>
+      </div>
+      <div class="np-col">
+        <div class="np-line" style="height:2px;width:85%;"></div>
+        <div class="np-line" style="height:2px;"></div>
+        <div class="np-line" style="height:2px;width:70%;"></div>
+        <div class="np-line" style="height:2px;"></div>
+        <div class="np-img-block" style="height:20px;margin:2px 0;background:linear-gradient(135deg,${c2},${c1});"></div>
+        <div class="np-line" style="height:2px;"></div>
+        <div class="np-line" style="height:2px;width:80%;"></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function langLabel(code) {
+  const map = {kn:'ಕನ್ನಡ',en:'English',hi:'हिंदी',ta:'தமிழ்',te:'తెలుగు',mr:'मराठी',ml:'മലയാളം',ur:'اردو'};
+  return map[code] || code.toUpperCase();
+}
+
+function formatDateStr(d) {
+  const dd = String(d.getDate()).padStart(2,'0');
+  const mm = String(d.getMonth()+1).padStart(2,'0');
+  const yyyy = d.getFullYear();
+  return `${dd}-${mm}-${yyyy}`;
+}
+
+// -------- FILTER EDITIONS --------
+function filterEditions(q) {
+  q = q.toLowerCase();
+  document.querySelectorAll('.edition-card').forEach(card => {
+    const name = card.querySelector('.ec-district').textContent.toLowerCase();
+    card.style.display = name.includes(q) ? '' : 'none';
+  });
+}
+function filterByRegion(region) {
+  document.querySelectorAll('.region-block').forEach(block => {
+    if (!region || block.getAttribute('data-region') === region) {
+      block.style.display = '';
+    } else {
+      block.style.display = 'none';
+    }
+  });
+}
+
+// -------- NEWSPAPER VIEWER --------
+function buildViewerDistrictSelect() {
+  const sel = document.getElementById('viewerDistrictSelect');
+  sel.innerHTML = '';
+  DISTRICTS.forEach(d => {
+    const opt = document.createElement('option');
+    opt.value = d.id;
+    opt.textContent = d.name;
+    sel.appendChild(opt);
+  });
+}
+
+function openViewer(districtId) {
+  state.currentDistrict = districtId;
+  state.currentPage = 0;
+  state.zoom = 1;
+  const overlay = document.getElementById('viewerOverlay');
+  overlay.classList.add('open');
+  state.viewerOpen = true;
+  document.getElementById('viewerDistrictSelect').value = districtId;
+  loadEdition(districtId);
+  document.body.style.overflow = 'hidden';
+}
+
+function closeViewer(e) {
+  if (e && e.target !== document.getElementById('viewerOverlay')) return;
+  _closeViewer();
+}
+function closeViewerBtn() { _closeViewer(); }
+function _closeViewer() {
+  document.getElementById('viewerOverlay').classList.remove('open');
+  state.viewerOpen = false;
+  document.body.style.overflow = '';
+}
+
+function loadEdition(districtId) {
+  const dist = DISTRICTS.find(d => d.id === districtId) || DISTRICTS[0];
+  state.currentDistrict = districtId;
+  const content = PAGE_CONTENT[districtId] || PAGE_CONTENT.default;
+  const pages = content.pages || PAGE_CONTENT.default.pages;
+  const totalPages = dist.pages || pages.length;
+
+  // Build page nav
+  const vpnPages = document.getElementById('vpnPages');
+  vpnPages.innerHTML = '';
+  const visiblePages = Math.min(4, totalPages);
+  for (let i = 0; i < visiblePages; i++) {
+    const btn = document.createElement('button');
+    btn.className = 'vpn-page' + (i === state.currentPage ? ' active' : '');
+    btn.textContent = i + 1;
+    btn.onclick = () => goToPage(i);
+    vpnPages.appendChild(btn);
+  }
+
+  // Footer dots
+  const vfDots = document.getElementById('vfDots');
+  const dotColors = ['c-red','c-blue','c-green','c-amber','c-gray'];
+  vfDots.innerHTML = '';
+  for (let i = 0; i < Math.min(visiblePages, 5); i++) {
+    const dot = document.createElement('div');
+    dot.className = `vf-dot ${dotColors[i % dotColors.length]}`;
+    dot.title = `Page ${i+1}`;
+    dot.onclick = () => goToPage(i);
+    vfDots.appendChild(dot);
+  }
+
+  // Build thumbnails
+  const vsThumbs = document.getElementById('vsThumbs');
+  vsThumbs.innerHTML = '';
+  for (let i = 0; i < visiblePages; i++) {
+    const thumb = document.createElement('div');
+    thumb.className = 'vs-thumb' + (i === state.currentPage ? ' active' : '');
+    thumb.innerHTML = `
+      <div class="vs-thumb-img">${buildThumbContent(dist, i, content)}</div>
+      <div class="vs-thumb-label">Page ${i+1}</div>`;
+    thumb.onclick = () => goToPage(i);
+    vsThumbs.appendChild(thumb);
+  }
+
+  // Edition info
+  document.getElementById('viewerEditionInfo').textContent =
+    `${dist.name} · ${formatDateStr(new Date())} · ${visiblePages} Pages`;
+
+  // Render newspaper page
+  renderNewspaperPage(dist, state.currentPage, content);
+  applyZoom();
+}
+
+function buildThumbContent(dist, pageIdx, content) {
+  const colors = [['#c41230','#0a2463'],['#065f46','#0a2463'],['#7c2d12','#1a237e'],['#b45309','#0a2463']];
+  const c = colors[pageIdx % colors.length];
+  return `<svg viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+    <rect width="100" height="140" fill="#fff"/>
+    <rect width="100" height="12" fill="${c[0]}"/>
+    <text x="50" y="9" text-anchor="middle" fill="white" font-size="5" font-weight="bold">
+      ${dist.edition} P${pageIdx+1}
+    </text>
+    <rect x="5" y="16" width="90" height="7" rx="1" fill="#1a1714"/>
+    <rect x="5" y="25" width="70" height="5" rx="1" fill="#333"/>
+    <rect x="5" y="33" width="55" height="20" rx="2" fill="#d0e4f5"/>
+    <rect x="62" y="33" width="33" height="20" rx="1" fill="#e4f0d0"/>
+    <rect x="5" y="56" width="27" height="2" rx="1" fill="#ccc"/>
+    <rect x="5" y="60" width="27" height="2" rx="1" fill="#ccc"/>
+    <rect x="5" y="64" width="25" height="2" rx="1" fill="#ccc"/>
+    <rect x="36" y="56" width="27" height="2" rx="1" fill="#ccc"/>
+    <rect x="36" y="60" width="25" height="2" rx="1" fill="#ccc"/>
+    <rect x="36" y="64" width="27" height="2" rx="1" fill="#ccc"/>
+    <rect x="66" y="56" width="27" height="2" rx="1" fill="#ccc"/>
+    <rect x="66" y="60" width="23" height="2" rx="1" fill="#ccc"/>
+    <rect x="66" y="64" width="27" height="2" rx="1" fill="#ccc"/>
+    <line x1="5" y1="71" x2="95" y2="71" stroke="#ddd" stroke-width="0.5"/>
+    <rect x="5" y="74" width="55" height="5" rx="1" fill="#333"/>
+    <rect x="5" y="82" width="40" height="18" rx="2" fill="#f5d0e4"/>
+    <rect x="48" y="82" width="47" height="18" rx="1" fill="#f0f0f0"/>
+    <rect x="5" y="103" width="27" height="2" rx="1" fill="#ccc"/>
+    <rect x="5" y="107" width="20" height="2" rx="1" fill="#ccc"/>
+    <rect x="36" y="103" width="30" height="2" rx="1" fill="#ccc"/>
+    <rect x="36" y="107" width="22" height="2" rx="1" fill="#ccc"/>
+    <rect x="5" y="113" width="90" height="7" rx="1" fill="${c[1]}"/>
+    <text x="50" y="119" text-anchor="middle" fill="white" font-size="4">${formatDateStr(new Date())}</text>
+    <rect x="5" y="123" width="90" height="12" rx="1" fill="#f5f5f5"/>
+    <rect x="5" y="123" width="90" height="1" fill="#ddd"/>
+  </svg>`;
+}
+
+function goToPage(pageIdx) {
+  state.currentPage = pageIdx;
+  const dist = DISTRICTS.find(d => d.id === state.currentDistrict) || DISTRICTS[0];
+  const content = PAGE_CONTENT[state.currentDistrict] || PAGE_CONTENT.default;
+
+  document.querySelectorAll('.vpn-page').forEach((btn,i) => {
+    btn.classList.toggle('active', i === pageIdx);
+  });
+  document.querySelectorAll('.vs-thumb').forEach((t,i) => {
+    t.classList.toggle('active', i === pageIdx);
+  });
+  renderNewspaperPage(dist, pageIdx, content);
+}
+
+function changePage(dir) {
+  const dist = DISTRICTS.find(d => d.id === state.currentDistrict) || DISTRICTS[0];
+  const content = PAGE_CONTENT[state.currentDistrict] || PAGE_CONTENT.default;
+  const maxPages = Math.min(4, dist.pages || content.pages.length);
+  const newPage = Math.max(0, Math.min(maxPages - 1, state.currentPage + dir));
+  goToPage(newPage);
+}
+
+function renderNewspaperPage(dist, pageIdx, content) {
+  const pages = content.pages || PAGE_CONTENT.default.pages;
+  const pageData = pages[pageIdx % pages.length] || pages[0];
+  const nameplate = content.nameplate || { en: dist.name, kn: dist.nameKn || dist.name };
+  const weather = content.weather || { city: dist.name, max: 35, min: 22 };
+  const isKannada = (dist.lang === 'kn');
+  const langClass = isKannada ? 'lang-kn' : '';
+  const pubTitle = (document.getElementById('settingPubName') && document.getElementById('settingPubName').value) || 'Kannada Prabha';
+  const dayNames = ['ಭಾನುವಾರ','ಸೋಮವಾರ','ಮಂಗಳವಾರ','ಬುಧವಾರ','ಗುರುವಾರ','ಶುಕ್ರವಾರ','ಶನಿವಾರ'];
+  const now = new Date();
+  const kannadaDate = `${dayNames[now.getDay()]} ${now.getDate()}.${String(now.getMonth()+1).padStart(2,'0')}.${now.getFullYear()}`;
+  const displayName = isKannada ? nameplate.kn : nameplate.en || dist.name;
+
+  const html = `
+    <div class="np-page-header">
+      <span class="np-pg-num">Page ${pageIdx + 1}</span>
+      <span class="np-pub-title">${pubTitle}</span>
+      <span class="np-page-date">${isKannada ? kannadaDate : formatDateStr(now)}</span>
+    </div>
+    <div class="np-page-nameplate">
+      <div class="np-nameplate-title ${langClass}">${displayName}</div>
+      <div class="np-nameplate-subtitle">DISTRICT EDITION · ${dist.edition}</div>
+      <div class="np-nameplate-meta">
+        <span>Vol. XLVIII No. ${Math.floor(Math.random()*300)+100}</span>
+        <span>Est. 1978</span>
+        <span>Pages: ${dist.pages || 8}</span>
+        <span>₹ 4.00</span>
+      </div>
+    </div>
+    <div class="np-weather-bar">
+      <span>🌤</span>
+      <span class="np-weather-city">${weather.city}</span>
+      <span class="np-weather-temp">Max ${weather.max}°C</span>
+      <span style="color:#64748b">Min ${weather.min}°C</span>
+      <span style="color:#64748b;font-size:9px;">ಮಂಜು ಇಂತೆ</span>
+    </div>
+    <div class="np-page-body">
+      <!-- TOP STORY with photo -->
+      <div class="np-top-story" style="display:grid;grid-template-columns:2fr 1fr;gap:10px;align-items:start;">
+        <div>
+          <div class="np-top-hl ${langClass}">${pageData.topStory.hl}</div>
+          <div style="font-size:9px;line-height:1.6;color:#4a4540;">${pageData.topStory.body}</div>
+          <div class="np-story-byline">◉ ${pageData.topStory.byline}</div>
+        </div>
+        <div>
+          <div class="np-photo-placeholder" style="height:80px;border-radius:4px;">${pageData.photoStory ? '🏛️' : '📸'}</div>
+          ${pageData.photoStory ? `<div class="np-photo-caption">${pageData.photoStory.caption}</div>` : ''}
+          ${pageData.photoStory ? `<div class="np-story-hl ${langClass}" style="margin-top:5px;">${pageData.photoStory.hl}</div>` : ''}
+        </div>
+      </div>
+
+      <!-- HIGHLIGHT BOX -->
+      ${pageData.highlight ? `
+      <div class="np-highlight-box">
+        <div class="np-highlight-hl">${pageData.highlight.hl}</div>
+        <div class="np-highlight-text">${pageData.highlight.body}</div>
+      </div>` : ''}
+
+      <!-- 3 STORIES ROW -->
+      <div class="np-story-row np-story-row-3">
+        ${pageData.stories.map((s,i) => `
+        <div class="np-story" style="border-left:${i>0?'1px solid #e2ddd6':''};padding-left:${i>0?'8px':''};border-right:${i<pageData.stories.length-1?'':''};">
+          <div class="np-story-hl ${langClass}">${s.hl}</div>
+          <div class="np-story-body">${s.body}</div>
+          <div class="np-story-byline">◉ ${s.byline}</div>
+        </div>`).join('')}
+      </div>
+
+      <!-- PHOTO ROW -->
+      <div class="np-story-row np-story-row-img" style="border-top:2px solid #1a1714;padding-top:8px;">
+        <div>
+          <div class="np-story-hl ${langClass}" style="font-size:14px;">${pageData.stories[0] ? pageData.stories[0].hl : ''}</div>
+          <div class="np-photo-placeholder" style="height:70px;margin:5px 0;border-radius:4px;">📰</div>
+          <div class="np-story-body" style="-webkit-line-clamp:4;">${pageData.stories[0] ? pageData.stories[0].body : ''}</div>
+          <div class="np-story-byline">◉ ${pageData.stories[0] ? pageData.stories[0].byline : ''}</div>
+        </div>
+        <div style="border-left:1px solid #e2ddd6;padding-left:8px;">
+          ${pageData.stories.slice(1,3).map(s => `
+          <div style="margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid #e2ddd6;">
+            <div class="np-story-hl ${langClass}">${s.hl}</div>
+            <div class="np-story-body" style="-webkit-line-clamp:3;">${s.body}</div>
+          </div>`).join('')}
+        </div>
+      </div>
+    </div>
+    <div class="np-ad-strip">
+      <span>📢 ${pubTitle} — ${dist.name} Edition</span>
+      <span style="font-size:8px;color:#6b7280;">${formatDateStr(now)} | All Rights Reserved</span>
+    </div>`;
+
+  document.getElementById('newspaperPage').innerHTML = html;
+}
+
+function zoomIn() {
+  state.zoom = Math.min(2, state.zoom + 0.15);
+  applyZoom();
+}
+function zoomOut() {
+  state.zoom = Math.max(0.4, state.zoom - 0.15);
+  applyZoom();
+}
+function applyZoom() {
+  document.getElementById('newspaperWrap').style.transform = `scale(${state.zoom})`;
+}
+
+function printNewspaper() {
+  const content = document.getElementById('newspaperPage').innerHTML;
+  const printWin = window.open('','_blank','width=800,height=900');
+  const dist = DISTRICTS.find(d => d.id === state.currentDistrict) || DISTRICTS[0];
+  printWin.document.write(`<!DOCTYPE html><html><head>
+    <title>${dist.name} Edition — ePrabha</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Noto+Sans+Kannada:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+      body{font-family:'Playfair Display',Georgia,serif;background:#fff;margin:0;padding:20px;}
+      *{box-sizing:border-box;}
+      .np-page-header{background:#c41230;padding:6px 16px;display:flex;justify-content:space-between;color:#fff;font-size:11px;}
+      .np-page-nameplate{border-bottom:3px solid #1a1714;padding:8px 16px 6px;text-align:center;}
+      .np-nameplate-title{font-family:'Playfair Display',serif;font-size:34px;font-weight:900;line-height:1;}
+      .np-nameplate-title.lang-kn{font-family:'Noto Sans Kannada',sans-serif;font-size:28px;}
+      .np-nameplate-subtitle{font-size:10px;letter-spacing:3px;text-transform:uppercase;margin-top:2px;}
+      .np-nameplate-meta{display:flex;justify-content:space-between;padding:3px 0;border-top:1px solid #ccc;margin-top:4px;font-size:9px;color:#666;}
+      .np-weather-bar{background:#f9f8f5;padding:4px 16px;display:flex;gap:16px;border-bottom:1px solid #e2ddd6;font-size:10px;}
+      .np-weather-temp{font-weight:600;color:#c41230;}
+      .np-page-body{padding:10px 14px;}
+      .np-top-hl{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;line-height:1.2;border-bottom:2px solid #1a1714;padding-bottom:4px;margin-bottom:6px;}
+      .np-top-hl.lang-kn{font-family:'Noto Sans Kannada',sans-serif;font-size:16px;}
+      .np-story-hl{font-family:'Playfair Display',serif;font-size:12px;font-weight:700;line-height:1.3;border-bottom:1px solid #ccc;padding-bottom:3px;margin-bottom:4px;}
+      .np-story-hl.lang-kn{font-family:'Noto Sans Kannada',sans-serif;font-size:11px;}
+      .np-story-body{font-size:9px;line-height:1.55;color:#4a4540;}
+      .np-story-byline{font-size:8px;color:#8a837a;font-weight:600;margin-top:3px;}
+      .np-story-row{display:grid;gap:10px;border-top:1px solid #ccc;padding-top:8px;margin-bottom:10px;}
+      .np-story-row-3{grid-template-columns:1fr 1fr 1fr;}
+      .np-story-row-img{grid-template-columns:1.5fr 1fr;}
+      .np-highlight-box{background:#fffbf0;border:1px solid #f0d080;border-left:3px solid #c8943a;padding:6px 8px;margin:6px 0;}
+      .np-highlight-hl{font-size:10px;font-weight:700;color:#7a5a10;margin-bottom:3px;}
+      .np-highlight-text{font-size:8px;line-height:1.5;color:#5a4510;}
+      .np-photo-placeholder{background:linear-gradient(135deg,#d8eaf5,#b8d4ef);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:22px;}
+      .np-photo-caption{font-size:8px;color:#8a837a;margin-top:3px;font-style:italic;}
+      .np-ad-strip{background:#e8edf8;border-top:2px solid #0a2463;padding:6px 14px;display:flex;justify-content:space-between;font-size:9px;color:#0a2463;}
+      @media print{body{padding:0;}}
+    </style></head><body>${content}</body></html>`);
+  printWin.document.close();
+  printWin.onload = () => { printWin.print(); };
+}
+
+function downloadNewspaper() {
+  const dist = DISTRICTS.find(d => d.id === state.currentDistrict) || DISTRICTS[0];
+  showToast(`Preparing ${dist.name} edition for download...`, 'success');
+  setTimeout(() => showToast('Download ready! Check your Downloads folder.', 'success'), 2000);
+}
+
+// -------- REPORTER TABLE --------
+function buildReporterTable() {
+  state.filteredReporters = [...REPORTERS];
+  renderReporterTable();
+  updateOnlineBadge();
+}
+
+function renderReporterTable() {
+  const tbody = document.getElementById('reporterTbody');
+  if (!tbody) return;
+  tbody.innerHTML = '';
+  if (state.filteredReporters.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:40px;color:#8a837a;">No reporters found</td></tr>`;
+    return;
+  }
+  state.filteredReporters.forEach((r, i) => {
+    const dist = DISTRICTS.find(d => d.id === r.district);
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td style="font-weight:600;color:#8a837a;font-size:12px;">${i+1}</td>
+      <td>
+        <div style="font-weight:600;">${r.name}</div>
+        <div style="font-size:11px;color:#8a837a;font-family:monospace;">${r.code}</div>
+      </td>
+      <td>${dist ? dist.name : r.district}</td>
+      <td style="font-family:monospace;font-size:12px;">${r.login}</td>
+      <td>${langLabel(r.lang)}</td>
+      <td>
+        <span style="font-weight:700;color:#0a2463;">${r.submitted}</span>
+        <span style="color:#8a837a;font-size:11px;">/${r.stories}</span>
+      </td>
+      <td><span class="badge ${statusBadge(r.status)}">${statusDot(r.status)} ${r.status}</span></td>
+      <td>
+        <button class="tbl-action-btn" onclick="viewReporter(${r.id})" title="View">👁</button>
+        <button class="tbl-action-btn" onclick="openViewerForReporter(${r.id})" title="View Edition">📰</button>
+      </td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+function statusBadge(s) {
+  const m = {online:'badge-online',offline:'badge-offline',submitted:'badge-submitted',pending:'badge-pending'};
+  return m[s] || 'badge-offline';
+}
+function statusDot(s) {
+  const m = {online:'🟢',offline:'⚫',submitted:'🔵',pending:'🟡'};
+  return m[s] || '⚫';
+}
+
+function filterReporters(filter, btn) {
+  document.querySelectorAll('[data-filter]').forEach(p => p.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  if (filter === 'all') { state.filteredReporters = [...REPORTERS]; }
+  else { state.filteredReporters = REPORTERS.filter(r => r.status === filter); }
+  renderReporterTable();
+}
+
+function searchReporters(q) {
+  q = q.toLowerCase();
+  state.filteredReporters = REPORTERS.filter(r =>
+    r.name.toLowerCase().includes(q) || r.code.toLowerCase().includes(q) ||
+    r.district.toLowerCase().includes(q)
+  );
+  renderReporterTable();
+}
+
+function viewReporter(id) {
+  const r = REPORTERS.find(x => x.id === id);
+  if (!r) return;
+  const dist = DISTRICTS.find(d => d.id === r.district);
+  showToast(`Reporter: ${r.name} — ${dist ? dist.name : r.district} — ${r.submitted} stories submitted`, 'success');
+}
+
+function openViewerForReporter(id) {
+  const r = REPORTERS.find(x => x.id === id);
+  if (!r) return;
+  openViewer(r.district);
+}
+
+function exportReporters() {
+  const header = ['#','Name','Code','District','Language','Login Time','Stories','Submitted','Status'];
+  const rows = REPORTERS.map((r,i) => [i+1, r.name, r.code, r.district, r.lang, r.login, r.stories, r.submitted, r.status]);
+  const csv = [header, ...rows].map(r => r.join(',')).join('\n');
+  downloadText('reporters.csv', csv, 'text/csv');
+  showToast('Reporters exported to CSV!', 'success');
+}
+
+function updateOnlineBadge() {
+  const online = REPORTERS.filter(r => r.status === 'online').length;
+  const badge = document.getElementById('onlineBadge');
+  if (badge) badge.textContent = online;
+}
+
+// -------- STORY TABLE --------
+function buildStoryTable() {
+  state.filteredStories = [...STORIES];
+  renderStoryTable();
+}
+
+function renderStoryTable() {
+  const tbody = document.getElementById('storyTbody');
+  if (!tbody) return;
+  tbody.innerHTML = '';
+  if (state.filteredStories.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;padding:40px;color:#8a837a;">No stories found</td></tr>`;
+    return;
+  }
+  state.filteredStories.forEach(s => {
+    const dist = DISTRICTS.find(d => d.id === s.district);
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><span class="story-code-badge">${s.code}</span></td>
+      <td style="max-width:180px;">
+        <div style="font-weight:600;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${s.headline}">${s.headline}</div>
+      </td>
+      <td style="font-size:12px;">${s.reporter}</td>
+      <td style="font-size:12px;">${dist ? dist.name : s.district}</td>
+      <td style="font-size:12px;">${langLabel(s.lang)}</td>
+      <td style="font-weight:600;color:#0a2463;">${s.words}</td>
+      <td style="font-family:monospace;font-size:11px;">${s.time}</td>
+      <td><span class="badge ${storyStatusBadge(s.status)}">${s.status}</span></td>
+      <td>
+        <button class="tbl-action-btn" onclick="viewStory('${s.code}')" title="View">👁</button>
+        <button class="tbl-action-btn" onclick="approveStoryDirect('${s.code}')" title="Approve">✓</button>
+        <button class="tbl-action-btn danger" onclick="rejectStoryDirect('${s.code}')" title="Reject">✗</button>
+      </td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+function storyStatusBadge(s) {
+  const m = {submitted:'badge-submitted',approved:'badge-approved',rejected:'badge-rejected',pending:'badge-pending',archive:'badge-archive'};
+  return m[s] || 'badge-offline';
+}
+
+function filterStories(filter, btn) {
+  document.querySelectorAll('[data-sf]').forEach(p => p.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  if (filter === 'all') { state.filteredStories = [...STORIES]; }
+  else { state.filteredStories = STORIES.filter(s => s.status === filter); }
+  renderStoryTable();
+}
+
+function searchStories(q) {
+  q = q.toLowerCase();
+  state.filteredStories = STORIES.filter(s =>
+    s.headline.toLowerCase().includes(q) || s.code.toLowerCase().includes(q) ||
+    s.reporter.toLowerCase().includes(q)
+  );
+  renderStoryTable();
+}
+
+function viewStory(code) {
+  const s = STORIES.find(x => x.code === code);
+  if (!s) return;
+  state.selectedStory = s;
+  const dist = DISTRICTS.find(d => d.id === s.district);
+  document.getElementById('modalStoryTitle').textContent = 'Story Details';
+  document.getElementById('modalStoryBody').innerHTML = `
+    <div class="story-detail-row">
+      <div class="story-detail-label">Story Code</div>
+      <div class="story-detail-val"><span class="story-code-badge">${s.code}</span></div>
+    </div>
+    <div class="story-headline-big">${s.headline}</div>
+    <div class="story-detail-row">
+      <div class="story-detail-label">Reporter</div>
+      <div class="story-detail-val">${s.reporter}</div>
+    </div>
+    <div class="story-detail-row">
+      <div class="story-detail-label">District</div>
+      <div class="story-detail-val">${dist ? dist.name : s.district}</div>
+    </div>
+    <div class="story-detail-row">
+      <div class="story-detail-label">Language</div>
+      <div class="story-detail-val">${langLabel(s.lang)}</div>
+    </div>
+    <div class="story-detail-row">
+      <div class="story-detail-label">Category</div>
+      <div class="story-detail-val">${s.category} · ${s.template}</div>
+    </div>
+    <div class="story-detail-row">
+      <div class="story-detail-label">Words</div>
+      <div class="story-detail-val">${s.words} words</div>
+    </div>
+    <div class="story-detail-row">
+      <div class="story-detail-label">Submitted</div>
+      <div class="story-detail-val">${s.time}</div>
+    </div>
+    <div class="story-detail-row">
+      <div class="story-detail-label">Status</div>
+      <div class="story-detail-val"><span class="badge ${storyStatusBadge(s.status)}">${s.status}</span></div>
+    </div>
+    <div class="story-body-text" style="margin-top:12px;">
+      <strong>Content Preview:</strong><br><br>
+      ${s.headline}...<br><br>
+      <em>[Full story body contains ${s.words} words. ${s.lang === 'kn' ? 'Content in Kannada language.' : `Content in ${langLabel(s.lang)}.`}]</em>
+    </div>`;
+  openModal('storyModal');
+}
+
+function approveStory() {
+  if (state.selectedStory) {
+    state.selectedStory.status = 'approved';
+    showToast('Story approved successfully!', 'success');
+    closeModal('storyModal');
+    renderStoryTable();
+  }
+}
+function rejectStory() {
+  if (state.selectedStory) {
+    state.selectedStory.status = 'rejected';
+    showToast('Story rejected.', 'error');
+    closeModal('storyModal');
+    renderStoryTable();
+  }
+}
+function approveStoryDirect(code) {
+  const s = STORIES.find(x => x.code === code);
+  if (s) { s.status = 'approved'; showToast('Story approved!', 'success'); renderStoryTable(); }
+}
+function rejectStoryDirect(code) {
+  const s = STORIES.find(x => x.code === code);
+  if (s) { s.status = 'rejected'; showToast('Story rejected.', 'error'); renderStoryTable(); }
+}
+
+function exportStories() {
+  const header = ['Code','Headline','Reporter','District','Language','Words','Time','Status'];
+  const rows = STORIES.map(s => [s.code, `"${s.headline}"`, s.reporter, s.district, s.lang, s.words, s.time, s.status]);
+  const csv = [header,...rows].map(r => r.join(',')).join('\n');
+  downloadText('stories.csv', csv, 'text/csv');
+  showToast('Stories exported!', 'success');
+}
+
+// -------- MEDIA GRID --------
+function buildMediaGrid() {
+  const grid = document.getElementById('mediaGrid');
+  if (!grid) return;
+  MEDIA_FILES.forEach(m => {
+    const item = document.createElement('div');
+    item.className = 'media-item';
+    const emojis = ['📷','🖼️','🌄','🏛️','📸','🖼️'];
+    const emoji = emojis[m.id % emojis.length];
+    item.innerHTML = `
+      <div class="media-thumb">${emoji}</div>
+      <div class="media-info">
+        <div class="media-name" title="${m.name}">${m.name}</div>
+        <div class="media-meta">${m.size} px</div>
+        <div class="media-meta">${m.reporter}</div>
+        <div class="media-meta" style="margin-top:4px;">
+          <span style="background:#e8edf8;color:#0a2463;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:600;">${m.district}</span>
+        </div>
+        <div style="margin-top:6px;font-size:10px;color:#8a837a;">${m.caption}</div>
+      </div>`;
+    grid.appendChild(item);
+  });
+}
+
+// -------- DISTRICTS LIST --------
+function buildDistrictsList() {
+  const list = document.getElementById('districtsList');
+  if (!list) return;
+  DISTRICTS.forEach((d, i) => {
+    const row = document.createElement('div');
+    row.className = 'district-row';
+    const reporter_count = REPORTERS.filter(r => r.district === d.id).length;
+    const story_count = STORIES.filter(s => s.district === d.id).length;
+    row.innerHTML = `
+      <div class="dr-num">${i+1}</div>
+      <div class="dr-info">
+        <div class="dr-name">${d.name}</div>
+        <div class="dr-meta">${d.nameKn} · ${d.region.toUpperCase()} · ${langLabel(d.lang)}</div>
+      </div>
+      <div class="dr-stats">
+        <div class="dr-stat">
+          <div class="dr-stat-val">${d.pages}</div>
+          <div class="dr-stat-lbl">Pages</div>
+        </div>
+        <div class="dr-stat">
+          <div class="dr-stat-val">${reporter_count}</div>
+          <div class="dr-stat-lbl">Reporters</div>
+        </div>
+        <div class="dr-stat">
+          <div class="dr-stat-val">${story_count}</div>
+          <div class="dr-stat-lbl">Stories</div>
+        </div>
+      </div>
+      <span class="badge badge-approved">✓ Live</span>
+      <div class="dr-actions">
+        <button class="tbl-action-btn" onclick="openViewer('${d.id}')">📰 View</button>
+      </div>`;
+    list.appendChild(row);
+  });
+}
+
+// -------- MODALS --------
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+// -------- I18N --------
+function applyLang(lang) {
+  state.currentLang = lang;
+  const t = I18N[lang] || I18N.en;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (t[key]) el.textContent = t[key];
+  });
+  // Update publication name font based on language
+  const pubEl = document.getElementById('pubName');
+  const langFonts = { kn:'Noto Sans Kannada', hi:'Noto Sans Devanagari', ta:'Noto Sans Tamil', te:'Noto Sans Telugu', mr:'Noto Sans Devanagari' };
+  if (pubEl && langFonts[lang]) pubEl.style.fontFamily = `'${langFonts[lang]}',sans-serif`;
+  else if (pubEl) pubEl.style.fontFamily = '';
+}
+
+document.getElementById('langSelect').addEventListener('change', e => {
+  applyLang(e.target.value);
+});
+
+// -------- SETTINGS --------
+function saveSettings() {
+  const pubName = document.getElementById('settingPubName').value;
+  document.getElementById('pubName').textContent = pubName;
+  showToast('Settings saved!', 'success');
+}
+
+// -------- UTILITY --------
+function downloadText(filename, text, mimeType) {
+  const blob = new Blob([text], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename; a.click();
+  URL.revokeObjectURL(url);
+}
+
+function printDashboard() {
+  window.print();
+}
+
+function refreshAll() {
+  showToast('Data refreshed!', 'success');
+  updateLiveDate();
+}
+
+function showAddReporter() {
+  showToast('Add reporter form — coming soon!', 'warn');
+}
+
+function showToast(msg, type = '') {
+  const container = document.getElementById('toastContainer');
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  const icons = { success:'✓', error:'✗', warn:'⚠' };
+  toast.innerHTML = `<span>${icons[type] || 'ℹ'}</span> ${msg}`;
+  container.appendChild(toast);
+  setTimeout(() => {
+    toast.style.animation = 'toastOut 0.3s ease forwards';
+    setTimeout(() => toast.remove(), 300);
+  }, 3000);
+}
+
+// -------- KEYBOARD SHORTCUTS --------
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    if (state.viewerOpen) _closeViewer();
+    else {
+      document.querySelectorAll('.modal-overlay.open').forEach(m => m.classList.remove('open'));
+    }
+  }
+  if (state.viewerOpen) {
+    if (e.key === 'ArrowRight') changePage(1);
+    if (e.key === 'ArrowLeft') changePage(-1);
+    if (e.key === '+' || e.key === '=') zoomIn();
+    if (e.key === '-') zoomOut();
+  }
+});
+</script>
+</body></html>
